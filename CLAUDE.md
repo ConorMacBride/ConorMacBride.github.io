@@ -9,16 +9,17 @@ The Makefile pins Homebrew's Ruby (`/opt/homebrew/opt/ruby/bin/bundle`). Gems in
 - `make install`: install gems. Re-run after Homebrew upgrades Ruby. A `bundle exec` error listing "missing gems" means the gems need rebuilding for the new Ruby. It may add a platform line to `Gemfile.lock`; commit that.
 - `make build`: one-off dev build into `_site/`.
 - `make serve`: serves on port 80 with livereload. For previews, use the `jekyll` config in `.claude/launch.json` instead, which serves on port 4000.
-- `make publish`: production build (`JEKYLL_ENV=production`) into `_live/`.
+- `make prod`: production build (`JEKYLL_ENV=production`) into `_site/`.
 
 There are no tests. To check a change, build it and look at the result in the preview browser.
 
 ## Deployment
 
-- GitHub Pages serves the **`gh-pages`** branch as-is (legacy build, no Actions). The custom plugins in `_plugins/` would not run under GitHub's own Jekyll, so the site is always built locally.
-- `_live/` is a **git worktree checked out on `gh-pages`**. Do not delete it or replace it with a plain directory.
-- To release, commit on `main`, then `make publish`, then commit in `_live/` with the same message, then push both branches. Pushing publishes the live site, so ask first.
-- The footer copyright year is set at build time (`"now" | date: "%Y"`). Each new year needs a republish.
+- `.github/workflows/pages.yml` builds the site on every push to any branch, so a failed run means a broken build. Only pushes to `main` deploy to GitHub Pages. **Pushing to `main` publishes the live site, so ask first.**
+- CI uses Ruby 4.0 on Linux. `Gemfile.lock` must keep the `x86_64-linux` platform. After `bundle update`, check it's still listed; if not, add it back with `bundle lock --add-platform x86_64-linux`.
+- GitHub's own Jekyll can't be used because it doesn't run the custom plugins in `_plugins/`.
+- The old `gh-pages` branch and the `_live/` worktree from the previous manual publish flow are no longer used.
+- The footer copyright year is set at build time (`"now" | date: "%Y"`), so the first push of each year updates it. To update it without a content change, re-run the workflow from the Actions tab.
 
 ## Content model
 
