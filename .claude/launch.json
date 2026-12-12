@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jekyll",
+      "runtimeExecutable": "/opt/homebrew/opt/ruby/bin/bundle",
+      "runtimeArgs": ["exec", "jekyll", "serve", "--destination", "_site", "-P", "4000", "-H", "127.0.0.1", "--livereload"],
+      "port": 4000
+    }
+  ]
+}
