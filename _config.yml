@@ -19,10 +19,14 @@ twitter:
   card: summary_large_image
 logo: /assets/images/conor.jpeg
 locale: en_GB
+timezone: Europe/London
 images: /assets/images
 
 # Build settings
 markdown: kramdown
+exclude:
+  - CLAUDE.md
+  - Makefile
 sass:
   style: compressed
 plugins:
