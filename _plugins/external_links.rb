@@ -1,5 +1,4 @@
 # frozen_string_literal: true
-# ...existing code...
 require 'jekyll'
 require 'nokogiri'
 require 'uri'

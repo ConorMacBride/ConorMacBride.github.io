@@ -2,69 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <link rel="stylesheet" href="/assets/css/styles.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% seo %}
+  <meta name="theme-color" content="#EEEEEE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans|Roboto+Condensed:700|Roboto:300,400,700&display=swap">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  {%- if page.mathjax %}
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  {%- endif %}
   <!-- Icons: Font Awesome Free 5.3.1 by @fontawesome, https://fontawesome.com, CC BY 4.0 -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Roboto+Condensed:700|Roboto:300,400,700&display=swap" rel="stylesheet">
-  {% seo -%}
-  {% if page.mathjax -%}
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  {%- endif -%}
-  <meta
-    name="theme-color"
-    content="#EEEEEE"
-    media="(prefers-color-scheme: light)" />
-  <meta
-    name="theme-color"
-    content="#222222"
-    media="(prefers-color-scheme: dark)" />
 </head>
 <body>
+  {%- comment -%}
+    External links get target="_blank" and rel="noopener noreferrer" from
+    _plugins/external_links.rb, so templates don't add them.
+  {%- endcomment %}
   <header{% unless page.url == "/" %} class="compact"{% endunless %}>
     <div class="header-container">
-    <div class="picture"><img src="{{ site.images }}/{{ site.profile_picture }}" alt="Conor MacBride" /></div>
-    <div class="profile">
-      <div class="name">
-        <img src="{{ site.images }}/{{ site.profile_picture }}" alt="Conor MacBride" />
-        <span class="title">Dr</span>
-        <span class="firstname">Conor</span>
-        <span class="lastname">MacBride</span>
+      <div class="picture"><img src="{{ site.images }}/{{ site.profile_picture }}" alt="Conor MacBride"></div>
+      <div class="profile">
+        <div class="name">
+          <img src="{{ site.images }}/{{ site.profile_picture }}" alt="Conor MacBride">
+          <span class="title">Dr</span>
+          <span class="firstname">Conor</span>
+          <span class="lastname">MacBride</span>
+        </div>
+        <div class="headline"><div class="txt">{{ site.tagline }}</div></div>
+        <nav>
+          <ul class="contact">
+            <li{% if page.url == "/" %} class="active"{% endif %}><a href="{% link index.html %}" title="About">About</a></li>
+            <li{% if page.url == "/cv/" %} class="active"{% endif %}><a href="{% link cv.html %}" title="CV">CV</a></li>
+            <li><a href="mailto:{{ site.email }}" aria-label="Email" title="Email">{% include icons/envelope.svg %}</a></li>
+            <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" aria-label="LinkedIn" title="LinkedIn">{% include icons/linkedin.svg %}</a></li>
+            <li><a href="https://github.com/{{ site.github_username }}" aria-label="GitHub" title="GitHub">{% include icons/github.svg %}</a></li>
+          </ul>
+        </nav>
       </div>
-      <div class="headline"><div class="txt">{{ site.tagline }}</div></div>
-      <nav>
-        <ul class="contact">
-          <li{% if page.url == "/" %} class="active"{% endif %}><a href="{% link index.html %}" aria-label="About" title="About">About</a></li>
-          <li{% if page.url == "/cv/" %} class="active"{% endif %}><a href="{% link cv.html %}" aria-label="CV" title="CV">CV</a></li>
-          <li><a href="mailto:{{ site.email }}" aria-label="Email" title="Email">{% include icons/envelope.svg %}</a></li>
-          <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">{% include icons/linkedin.svg %}</a></li>
-          <li><a href="https://github.com/{{ site.github_username }}" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">{% include icons/github.svg %}</a></li>
-        </ul>
-      </nav>
-    </div>
     </div>
   </header>
   <div class="main-container-outer">
-  <div class="main-container">
-    {{ content }}
-  </div>
+    <div class="main-container">
+      {{ content }}
+    </div>
   </div>
   <footer>
     <div class="footer-container">
-    <nav>
-      <ul class="links">
-        <li><a href="mailto:{{ site.email }}" aria-label="Email">{% include icons/envelope.svg %}</a></li>
-        <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">{% include icons/linkedin.svg %}</a></li>
-        <li><a href="https://github.com/{{ site.github_username }}" aria-label="GitHub" target="_blank" rel="noopener noreferrer">{% include icons/github.svg %}</a></li>
-      </ul>
-    </nav>
-    <div class="credit">Conor <strong>MacBride</strong> &copy; 2018&ndash;{{ "now" | date: "%Y" }}</div>
+      <nav>
+        <ul class="links">
+          <li><a href="mailto:{{ site.email }}" aria-label="Email">{% include icons/envelope.svg %}</a></li>
+          <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" aria-label="LinkedIn">{% include icons/linkedin.svg %}</a></li>
+          <li><a href="https://github.com/{{ site.github_username }}" aria-label="GitHub">{% include icons/github.svg %}</a></li>
+        </ul>
+      </nav>
+      <div class="credit">Conor <strong>MacBride</strong> &copy; 2018&ndash;{{ "now" | date: "%Y" }}</div>
     </div>
   </footer>
   <script>
-    // Make the header clickable when on a mobile device
-    document.querySelector('div.name').addEventListener('click', function() {
-      if ((window.innerWidth < 641) && (window.location.pathname != '/')) {
+    // On narrow screens, tapping the name in the compact header goes home.
+    document.querySelector("div.name").addEventListener("click", function () {
+      if (window.innerWidth < 641 && window.location.pathname != "/") {
         window.location.href = "{% link index.html %}";
       }
     });

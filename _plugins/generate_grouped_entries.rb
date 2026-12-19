@@ -17,7 +17,7 @@ module Jekyll
     priority :low
 
     def generate(site)
-      # 🔹 Define which collections to process
+      # Collections that appear as grouped entries on the CV and home page
       collections = %w[experience education volunteering]
 
       collections.each do |collection_name|
@@ -31,7 +31,7 @@ module Jekyll
 
     private
 
-    # 🔹 Extracted from your current code — handles normalizing source docs
+    # Collection documents, or hashes from site.data wrapped to look like them
     def get_docs(site, collection_name)
       docs =
         if site.collections.key?(collection_name)
@@ -57,7 +57,9 @@ module Jekyll
       end
     end
 
-    # 🔹 All your existing grouping, sorting, date handling, etc.
+    # Sorts newest first, groups by organisation and pre-formats dates and
+    # content for _includes/entry.html. A date after ~2128 (e.g. 9999-12-01)
+    # means "Present".
     def process_docs(site, docs, collection_name)
       sorted = docs.sort_by do |doc|
         dd = (doc.data['date'] || doc.data['start'])
@@ -138,11 +140,7 @@ module Jekyll
 
           raw_content = doc_item.content || ''
 
-          # Build a Liquid renderer for this piece of content
-          liquid_renderer = site.liquid_renderer
-          context = site.site_payload.merge({ "page" => doc_item.data })
-
-          # Parse and render the content as Liquid
+          # Render Liquid (includes, site variables), then Markdown
           liquid_rendered = site.liquid_renderer
             .file(doc_item.respond_to?(:path) ? doc_item.path : "(inline)")
             .parse(raw_content.to_s)

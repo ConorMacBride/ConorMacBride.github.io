@@ -1,11 +1,11 @@
 // "Read more" for long entries, built from a hidden checkbox:
 //
 //   <input class="expand-state" type="checkbox" id="…">
-//   <header>…</header>
+//   <header>…</header>            (a group adds <header class="merged">)
 //   <div class="details">…</div>
 //   <label class="toggle-expand" for="…"></label>
 //
-// Unchecked, the details are hidden. Wide screens show entries in full.
+// Unchecked, the details are hidden. See _includes/entry.html.
 @use "tokens" as *;
 
 .expand-state {
@@ -34,6 +34,19 @@ section > .toggle-expand::before {
   color: var(--toggle-text);
 }
 
+// Checked: open. A collapsed group shows its merged header instead.
+.expand-state:checked + header + .details {
+  max-height: 120rem;
+}
+
+.expand-state:not(:checked) + header.merged {
+  display: block;
+}
+
+.expand-state:checked ~ label.toggle-expand::before {
+  content: "Read Less";
+}
+
 // The whole header toggles the entry; the bottom label sits in the padding.
 div.container section.entry header label.toggle-expand {
   position: absolute;
@@ -48,25 +61,6 @@ div.container label.toggle-expand {
   bottom: 0;
   left: 0;
   right: 0;
-}
-
-@keyframes fadein {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-// Fades out the last lines of a collapsed publication or talk.
-div.fade-out {
-  display: block;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 100%;
-  animation: fadein ease-in 1;
-  animation-duration: 0.3s;
-  background: linear-gradient(rgba(var(--fade-rgb), 0) 0%, rgba(var(--fade-rgb), 1) 100%);
 }
 
 // Until the CV script has collapsed them, hide experience details on

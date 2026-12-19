@@ -51,20 +51,6 @@ defaults:
   -
     scope:
       path: ""
-      type: publications
-    values:
-      noexpand: true
-      mobcollapse: false
-  -
-    scope:
-      path: ""
-      type: talks
-    values:
-      noexpand: true
-      mobcollapse: false
-  -
-    scope:
-      path: ""
       type: posts
     values:
       author: Conor MacBride
