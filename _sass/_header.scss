@@ -87,9 +87,11 @@ div.profile {
 }
 
 @include from($bp-header) {
+  // Photo on the left, name and navigation against the right edge.
   div.header-container {
     height: 18rem;
     flex-direction: row;
+    justify-content: space-between;
     width: 96%;
   }
 
