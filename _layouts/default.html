@@ -23,17 +23,18 @@
     <div class="header-container">
       <div class="picture"><img src="{{ site.images }}/{{ site.profile_picture }}" alt="Conor MacBride"></div>
       <div class="profile">
-        <div class="name">
-          <img src="{{ site.images }}/{{ site.profile_picture }}" alt="Conor MacBride">
+        <a class="name" href="{% link index.html %}">
+          <img src="{{ site.images }}/{{ site.profile_picture }}" alt="">
           <span class="title">Dr</span>
           <span class="firstname">Conor</span>
           <span class="lastname">MacBride</span>
-        </div>
+        </a>
         <div class="headline"><div class="txt">{{ site.tagline }}</div></div>
         <nav>
           <ul class="contact">
             <li{% if page.url == "/" %} class="active"{% endif %}><a href="{% link index.html %}" title="About">About</a></li>
             <li{% if page.url == "/cv/" %} class="active"{% endif %}><a href="{% link cv.html %}" title="CV">CV</a></li>
+            <li{% if page.url == "/publications/" %} class="active"{% endif %}><a href="{% link publications.html %}" title="Publications">Publications</a></li>
             <li><a href="mailto:{{ site.email }}" aria-label="Email" title="Email">{% include icons/envelope.svg %}</a></li>
             <li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" aria-label="LinkedIn" title="LinkedIn">{% include icons/linkedin.svg %}</a></li>
             <li><a href="https://github.com/{{ site.github_username }}" aria-label="GitHub" title="GitHub">{% include icons/github.svg %}</a></li>
@@ -59,13 +60,5 @@
       <div class="credit">Conor <strong>MacBride</strong> &copy; 2018&ndash;{{ "now" | date: "%Y" }}</div>
     </div>
   </footer>
-  <script>
-    // On narrow screens, tapping the name in the compact header goes home.
-    document.querySelector("div.name").addEventListener("click", function () {
-      if (window.innerWidth < 641 && window.location.pathname != "/") {
-        window.location.href = "{% link index.html %}";
-      }
-    });
-  </script>
 </body>
 </html>
