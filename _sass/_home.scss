@@ -1,0 +1,92 @@
+// Home page: bio, with a short summary of current roles and degrees.
+// Phones show the bio first, as the header already gives the job title;
+// from $bp-columns the summary sits in a narrow column on the left,
+// where the CV cards used to be.
+@use "tokens" as *;
+
+div.home {
+  display: flex;
+  flex-direction: column;
+  gap: 3.2rem;
+  padding: 3.2rem 1rem 4rem;
+}
+
+div.home .bio {
+  order: -1;
+  font-family: $font-prose;
+
+  p {
+    max-width: 68ch;
+    margin: 0 0 1.6rem;
+  }
+
+  // The first paragraph introduces the page, in the light weight of
+  // "Dr" in the header.
+  > p:first-child {
+    font-family: $font-sans;
+    font-weight: 300;
+    font-size: 2.2rem;
+    line-height: 1.45;
+    margin-bottom: 2.4rem;
+  }
+}
+
+aside.summary {
+  h2 {
+    margin: 0 0 0.8rem;
+    padding: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--entry-meta);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0 0 2.4rem;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: 1.2rem;
+    line-height: 1.35;
+  }
+
+  .role {
+    display: block;
+    font-size: 1.8rem;
+  }
+
+  .org {
+    display: block;
+    font-weight: 300;
+    color: var(--entry-meta);
+  }
+
+  p.more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 2rem;
+    margin: 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    font-weight: 500;
+  }
+}
+
+@include from($bp-columns) {
+  div.home {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 6.4rem;
+    padding-top: 4.8rem;
+  }
+
+  div.home .bio {
+    order: 0;
+  }
+
+  aside.summary {
+    flex: 0 0 28rem;
+    padding-top: 0.6rem;
+  }
+}
