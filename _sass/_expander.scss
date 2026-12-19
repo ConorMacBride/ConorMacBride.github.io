@@ -20,18 +20,18 @@
 
 .toggle-expand {
   display: block;
-  text-align: center;
-  font-family: $font-condensed;
-  text-transform: uppercase;
   cursor: pointer;
-  text-decoration: none;
-  font-size: 1.6rem;
-  padding: 1.6rem 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  padding: 1.2rem 0;
 }
 
 section > .toggle-expand::before {
-  content: "Read More";
+  content: "Read more";
   color: var(--toggle-text);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.3em;
 }
 
 // Checked: open. A collapsed group shows its merged header instead.
@@ -44,11 +44,11 @@ section > .toggle-expand::before {
 }
 
 .expand-state:checked ~ label.toggle-expand::before {
-  content: "Read Less";
+  content: "Read less";
 }
 
 // The whole header toggles the entry; the bottom label sits in the padding.
-div.container section.entry header label.toggle-expand {
+section.entry header label.toggle-expand {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -56,7 +56,7 @@ div.container section.entry header label.toggle-expand {
   right: 0;
 }
 
-div.container label.toggle-expand {
+section.entry > label.toggle-expand {
   position: absolute;
   bottom: 0;
   left: 0;
