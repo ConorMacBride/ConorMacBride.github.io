@@ -1,6 +1,6 @@
 # macbride.me
 
-Conor MacBride's personal website and CV: a Jekyll 4.2 site served at https://macbride.me.
+Conor MacBride's personal website and CV: a Jekyll 4.4 site (Dart Sass) served at https://macbride.me.
 
 ## Commands
 
@@ -39,6 +39,7 @@ The experience, education and volunteering conventions are implemented in `_plug
 - Entries are **grouped by `organisation`**, so several roles at one employer render as one block. `organisation: n/a` hides the organisation heading.
 - `date` is the **end** date. A year above ~2128 (the convention is `9999-MM-01`) renders as "Present". Entries sort by `date` descending, so the month in `9999-MM` orders current roles among themselves.
 - Entry bodies are Liquid then Markdown, so includes such as `{% include icons/github.svg %}` and `{% include publications.html context="phd" %}` work inside them.
+- `noexpand: true` (set on every experience and volunteering entry) collapses the entry behind "Read more" below the 961px two-column breakpoint and always shows it in full above it. This is pure CSS, in `_sass/_expander.scss`.
 - `homepage: true` shows the group on the home page's left column. Defaults for each collection are set in `_config.yml`.
 
 Other pieces:
@@ -46,7 +47,10 @@ Other pieces:
 - `index.html`: the home page bio text, written in Markdown.
 - `_layouts/cv.html`: CV page structure, including the hard-coded Certifications badges (images in `assets/images/`).
 - `_plugins/external_links.rb`: automatically adds `target="_blank" rel="noopener noreferrer"` to external links, so templates don't need to.
-- Styles live in `_sass/main.scss` and `_sass/navbar.scss`. The files in `assets/css/` only import them.
+- Styles: `assets/css/styles.scss` is the only stylesheet and just `@use`s the partials in `_sass/`, one per area (`_base`, `_header`, `_layout`, `_entries`, `_expander`, `_pages`), each with its own responsive rules.
+  - `_tokens.scss` holds fonts, sizes and the named breakpoints, with `from()`/`below()` media-query mixins. Use these instead of raw pixel widths.
+  - `_colors.scss` holds every colour as a CSS custom property, light and dark. Add new colours there rather than as literals.
+  - Pages other than the home page get `<header class="compact">`, which becomes a one-line bar on narrow screens.
 - `cv.pdf` is a separately maintained PDF. When CV content changes, remind Conor it may need updating too.
 
 ## Conventions
