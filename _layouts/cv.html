@@ -5,22 +5,21 @@ layout: default
   <div class="column left">
     <section id="education">
       <h1 class="title">Education</h1>
-      {% assign grouped_education = site.data.grouped_education %}
-      {% for group in grouped_education %}
-        {% include entry.html entry=group full=true %}
-      {% endfor %}
+      {%- for group in site.data.grouped_education %}
+      {% include entry.html entry=group full=true %}
+      {%- endfor %}
     </section>
     <section id="certifications">
       <h1 class="title">Certifications</h1>
       <div class="certifications">
         <div class="certification">
           <a href="https://www.credly.com/badges/bd9b0930-bb38-44c4-9a96-a4592e6aa6da" target="_blank" rel="noopener noreferrer">
-            <img src="{{ site.images }}/aws-certified-solutions-architect-associate.png" alt="AWS Certified Solutions Architect - Associate"/>
+            <img src="{{ site.images }}/aws-certified-solutions-architect-associate.png" alt="AWS Certified Solutions Architect - Associate">
           </a>
         </div>
         <div class="certification">
           <a href="https://learn.microsoft.com/en-us/users/conormacbride/credentials/d42714a72802e853" target="_blank" rel="noopener noreferrer">
-            <img src="{{ site.images }}/microsoft-certified-fundamentals-badge.svg" alt="Microsoft Certified: Azure Fundamentals"/>
+            <img src="{{ site.images }}/microsoft-certified-fundamentals-badge.svg" alt="Microsoft Certified: Azure Fundamentals">
           </a>
         </div>
       </div>
@@ -29,50 +28,27 @@ layout: default
   <div class="column right">
     <section id="experience" class="experience">
       <h1 class="title">Experience</h1>
-      {% assign grouped_experiences = site.data.grouped_experience %}
-      {% for group in grouped_experiences %}
-        {% include entry.html entry=group full=true %}
-      {% endfor %}
+      {%- for group in site.data.grouped_experience %}
+      {% include entry.html entry=group full=true %}
+      {%- endfor %}
     </section>
     <section id="volunteering">
       <h1 class="title">Volunteering</h1>
-      {%- assign grouped_volunteering = site.data.grouped_volunteering -%}
-      {%- for group in grouped_volunteering -%}
-        {% include entry.html entry=group full=true -%}
-      {%- endfor -%}
+      {%- for group in site.data.grouped_volunteering %}
+      {% include entry.html entry=group full=true %}
+      {%- endfor %}
     </section>
   </div>
 </div>
 <script>
-function scrollToBlock(id) {
+  // Scroll back to the top of an entry when it is collapsed from below.
+  function scrollToBlock(id) {
     var el = document.getElementById(id);
     var rect = el.getBoundingClientRect();
     if (rect.top < -10) {
-        var offset = window.pageYOffset || document.documentElement.scrollTop;
-        var top = rect.top + offset;
-        window.scrollTo({left: 0, top: top, behavior: "smooth"});
+      var offset = window.pageYOffset || document.documentElement.scrollTop;
+      var top = rect.top + offset;
+      window.scrollTo({left: 0, top: top, behavior: "smooth"});
     }
-}
-function mobileCollapse() {
-    w = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
-    if (w < 961) {
-        var x = document.getElementsByClassName("noexpand");
-        for (var i = 0; i < x.length; ++i) {
-            var item = x[i];
-            var itemid = item.getAttribute("for");
-            var checkbox = document.getElementById(itemid);
-            checkbox.checked = false;
-        }
-    }
-    var x = document.getElementsByClassName("experience")[0]
-            .getElementsByClassName("entry");
-    for (var i = 0; i < x.length; ++i) {
-        var item = x[i];
-        var descriptions = item.getElementsByClassName("details");
-        if (descriptions.length > 0) {
-            descriptions[0].style.display = "block";
-        }
-    }
-};
-document.onload = mobileCollapse();
+  }
 </script>

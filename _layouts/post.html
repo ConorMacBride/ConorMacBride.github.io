@@ -7,17 +7,11 @@ layout: default
   {{ page.content | markdownify }}
   <div id="postnav">
     <div id="previous">&nbsp;
-      {% if page.previous %}
-        <a href="{{ page.previous.url | relative_url }}">&larr; Previous</a>
-      {% endif %}
+      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; Previous</a>{% endif -%}
     </div>
-    <div id="index">
-        <a href="{% link blog.html %}">Index</a>
-    </div>
+    <div id="index"><a href="{% link blog.html %}">Index</a></div>
     <div id="next">&nbsp;
-      {% if page.next %}
-        <a href="{{ page.next.url | relative_url }}">Next &rarr;</a>
-      {% endif %}
+      {% if page.next %}<a href="{{ page.next.url | relative_url }}">Next &rarr;</a>{% endif -%}
     </div>
   </div>
 </div>

@@ -1,0 +1,92 @@
+// Element defaults and small shared helpers.
+@use "tokens" as *;
+
+html {
+  font-size: 62.5%;  // 1rem = 10px
+}
+
+body {
+  margin: 0;
+  font-family: $font-sans;
+  font-size: 1.6rem;
+  background-color: var(--page-bg);
+  color: var(--text);
+}
+
+// Set explicitly so headings inside entry descriptions (Open Sans) stay in Roboto.
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-sans;
+  font-weight: 700;
+  color: var(--heading);
+  padding-left: 2%;
+  line-height: 1;
+}
+
+p {
+  margin: 1rem;
+}
+
+ul {
+  list-style-type: circle;
+}
+
+a:link,
+a:visited {
+  color: var(--link);
+}
+
+table {
+  padding: 1.6rem;
+}
+
+td {
+  padding-right: 1.6rem;
+}
+
+details {
+  margin: 1rem 0;
+}
+
+figure img {
+  height: auto;
+  width: 100%;
+  vertical-align: bottom;  // no gap below images
+}
+
+// Inline SVG icons from _includes/icons/, sized and aligned like the
+// Font Awesome webfont they replaced.
+.icon {
+  display: inline-block;
+  height: 1em;
+  width: auto;
+  overflow: visible;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+// Navigation lists in the header and footer.
+nav ul {
+  list-style-type: none;
+  display: flex;
+  justify-content: center;
+  column-gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+
+  li {
+    align-content: center;
+  }
+}
+
+a.button {
+  background-color: cadetblue;
+  padding: 0.8rem;
+  margin-right: 0.8rem;
+  text-decoration: none;
+}
+
+// Removes the box from an entry, e.g. the bio on the home page.
+.nobg {
+  background: none !important;
+  border: none !important;
+}

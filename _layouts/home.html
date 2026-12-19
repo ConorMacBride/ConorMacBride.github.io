@@ -4,18 +4,16 @@ layout: default
 <div class="container home">
   <div class="column left">
     <section id="column-left">
-      {%- assign grouped_experience = site.data.grouped_experience -%}
-      {%- for group in grouped_experience -%}
-        {%- if group.homepage -%}
-          {% include entry.html entry=group full=false -%}
-        {%- endif -%}
-      {%- endfor -%}
-      {%- assign grouped_education = site.data.grouped_education -%}
-      {%- for group in grouped_education -%}
-        {%- if group.homepage -%}
-          {% include entry.html entry=group full=false -%}
-        {%- endif -%}
-      {%- endfor -%}
+      {%- for group in site.data.grouped_experience %}
+      {%- if group.homepage %}
+      {% include entry.html entry=group full=false %}
+      {%- endif %}
+      {%- endfor %}
+      {%- for group in site.data.grouped_education %}
+      {%- if group.homepage %}
+      {% include entry.html entry=group full=false %}
+      {%- endif %}
+      {%- endfor %}
       <a href="/cv/">
         <section class="entry no-content">
           <header>

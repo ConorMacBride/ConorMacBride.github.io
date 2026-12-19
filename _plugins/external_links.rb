@@ -1,5 +1,4 @@
 # frozen_string_literal: true
-# ...existing code...
 require 'jekyll'
 require 'nokogiri'
 require 'uri'
@@ -30,7 +29,11 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
     end
 
     html = doc.output
-    fragment = Nokogiri::HTML::DocumentFragment.parse(html)
+    # Parse whole pages as documents. Parsing them as a fragment (as this
+    # plugin used to) silently dropped <!DOCTYPE>, <html>, <head> and <body>,
+    # which put browsers in quirks mode and lost the <body> class.
+    full_document = html.lstrip.downcase.start_with?('<!doctype', '<html')
+    fragment = full_document ? Nokogiri::HTML5(html) : Nokogiri::HTML5.fragment(html)
     modified = false
 
     fragment.css('a[href]').each do |a|

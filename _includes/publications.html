@@ -1,64 +1,19 @@
+{%- comment -%}
+  First-author publications for one part of the CV, used inside entry bodies
+  such as _education/phd.md. Parameter:
+    context  matches the `context` field of the publications to show
+{%- endcomment -%}
 <section class="publications">
   <div>
     <h2>Publications</h2>
     <p class="filter"><strong>1<sup>st</sup> author</strong> | <a href="/publications/">see all</a></p>
   </div>
   <section class="sub-group">
-{%- assign sorted_publications = site.publications | sort: 'date' | reverse -%}
-{%- for item in sorted_publications -%}
-  {%- if item.context == include.context and item.leading_author -%}
-
-    {%- if item.noexpand -%}
-      {%- assign noexpand = true -%}
-    {%- else -%}
-      {%- assign noexpand = false -%}
+  {%- assign publications = site.publications | sort: "date" | reverse -%}
+  {%- for item in publications -%}
+    {%- if item.context == include.context and item.leading_author %}
+    {% include publication.html item=item %}
     {%- endif -%}
-    
-    {%- if item.mobcollapse -%}
-      {%- assign mobcollapse = true -%}
-    {%- else -%}
-      {%- assign mobcollapse = false -%}
-    {%- endif -%}
-    
-    {%- if mobcollapse -%}{%- capture expand_id -%}{%- increment var -%}{%- endcapture -%}{%- endif -%}
-    
-    {%- assign github = '' -%}
-    {%- assign publisher = '' -%}
-    {%- assign ads = '' -%}
-    {%- assign arxiv = '' -%}
-    {%- if item.github -%}{% capture github %}<a href="https://github.com/{{ item.github }}" target="_blank" rel="noopener noreferrer">GitHub</a> | {% endcapture %}{%- endif -%}
-    {%- if item.publisher -%}{% capture publisher %}<a href="{{ item.publisher }}" target="_blank" rel="noopener noreferrer">Publisher</a> | {% endcapture %}{%- endif -%}
-    {%- if item.ads -%}{% capture ads %}<a href="{{ item.ads }}" target="_blank" rel="noopener noreferrer">ADS</a> | {% endcapture %}{%- endif -%}
-    {%- if item.arxiv -%}{% capture arxiv %}<a href="{{ item.arxiv }}" target="_blank" rel="noopener noreferrer">arXiv</a> | {% endcapture %}{%- endif -%}
-    {%- capture links %}{{ github }}{{ publisher }}{{ ads }}{{ arxiv }}{% endcapture %}
-
-<section class="entry">
-  <header>
-    <div class="entrydetails">
-      <div class="date">{{ item.journal | upcase }} | {{ item.date | date: "%b %Y" }}</div>
-      <div class="title">{{ item.title }}</div>
-      <div class="authors">{{ item.authors }}</div>
-      <div class="links">{{ links | split: "" | reverse | join: "" | remove_first: " | " | split: "" | reverse | join: "" }}</div>
-    </div>
-  </header>
-  {%- if mobcollapse %}<input{% if noexpand %} checked{% endif %} type="checkbox" id="expand{{ expand_id }}" class="expand-state" />{% endif %}
-  <div class="description">
-    {{ item.content | markdownify }}
-    {%- if noexpand == false and mobcollapse -%}<div class="fade-out"></div>{%- endif -%}
-  </div>
-  {% if mobcollapse -%}<label for="expand{{ expand_id }}" class="toggle-expand{% if noexpand %} noexpand{% endif %}"></label>{%- endif -%}
-  {% if item.link -%}<a for="expand{{ expand_id }}" class="toggle-expand link" href="{{ item.link }}" target="_blank" rel="noopener noreferrer"></a>{%- endif %}
-</section>
-{%- if mobcollapse -%}
-<style type="text/css">
-#expand{{ expand_id }}:checked + .description { max-height: 120rem; }
-#expand{{ expand_id }}:checked ~ label.toggle-expand:before { content: "Read Less"; }
-#expand{{ expand_id }}:checked + .description > div.fade-out { display: none !important; }
-</style>
-{%- endif -%}
-
-  {%- endif -%}
-
-{%- endfor %}
+  {%- endfor %}
   </section>
 </section>

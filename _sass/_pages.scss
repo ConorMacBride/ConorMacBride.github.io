@@ -1,0 +1,113 @@
+// Text pages: blog posts, the blog index, the publications list and 404.
+@use "tokens" as *;
+
+div.pagecontainer {
+  padding: 0 1.6rem;
+  line-height: 1.4;
+  font-size: 1.8rem;
+
+  // Line headings up with paragraphs, which have a 1rem margin.
+  h1, h2, h3, h4, h5, h6 {
+    padding-left: 1rem;
+  }
+}
+
+// Blog index
+ul.blog {
+  list-style-type: none;
+  padding: 0;
+
+  h2 {
+    margin: 3.2rem 0 0 0;
+
+    a {
+      text-decoration: none;
+      color: inherit;
+
+      &:hover {
+        text-decoration: none;
+        color: var(--blog-title-hover);
+      }
+    }
+  }
+
+  p.meta {
+    margin: 0 1rem;
+  }
+}
+
+// Previous, index and next links under a post
+div#postnav {
+  display: inline-block;
+  width: 100%;
+
+  > div {
+    float: left;
+    width: 33.3%;
+    text-align: center;
+
+    a {
+      text-decoration: none;
+      color: var(--post-nav);
+      font-weight: bold;
+    }
+  }
+}
+
+// 404 page
+.not-found {
+  display: block;
+  width: 100%;
+  padding: 1rem 0;
+
+  .code {
+    width: 100%;
+    margin: 0;
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 10rem;
+    color: var(--heading);
+  }
+
+  .message {
+    text-align: center;
+    font-size: 1.5rem;
+  }
+}
+
+@include from($bp-tablet) {
+  div.pagecontainer {
+    padding: 2rem 4rem;
+  }
+}
+
+@include from($bp-columns) {
+  div.pagecontainer {
+    padding: 2rem 6rem;
+  }
+
+  // Figure layouts for posts
+  figure.floatr {
+    float: right;
+    width: 400px;
+  }
+
+  figure.floatl {
+    float: left;
+    width: 400px;
+  }
+
+  figure.grid2 img {
+    width: 49%;
+  }
+
+  figure.grid3 img {
+    width: 32%;
+  }
+}
+
+@include from($bp-wide-page) {
+  div.pagecontainer {
+    padding: 3.2rem 16rem;
+  }
+}
