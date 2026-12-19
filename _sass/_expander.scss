@@ -34,9 +34,11 @@ section > .toggle-expand::before {
   text-underline-offset: 0.3em;
 }
 
-// Checked: open. A collapsed group shows its merged header instead.
+// Checked: open. The limit is only there for the transition, so keep it
+// well above the tallest entry on a narrow phone. A collapsed group shows
+// its merged header instead.
 .expand-state:checked + header + .details {
-  max-height: 120rem;
+  max-height: 300rem;
 }
 
 .expand-state:not(:checked) + header.merged {
@@ -68,7 +70,7 @@ section.entry > label.toggle-expand {
 // collapsed, because their checkbox starts unchecked.
 @include from($bp-columns) {
   section.entry.hide-read-more {
-    padding: 1rem;
+    padding-bottom: 2.8rem;
   }
 
   section.hide-read-more {

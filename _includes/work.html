@@ -1,0 +1,36 @@
+{%- comment -%}
+  A thesis, dissertation or similar piece of work inside a CV entry, under
+  its own subheading and styled like a publication. Use it in an entry's
+  Markdown:
+
+    {% include work.html heading="Thesis" title="…" detail="MacBride, CD"
+       link="https://…" link_text="Queen's Research Portal" %}
+
+  Parameters (all but heading and title are optional):
+    heading    the subheading, e.g. "Thesis"
+    title      the work's title
+    detail     a line under the title, e.g. authors or a grade
+    venue      a line under that, e.g. where or when
+    link       a URL, with link_text as its label
+{%- endcomment -%}
+<div class="sub-heading">
+  <h4>{{ include.heading }}</h4>
+</div>
+<section class="sub-group">
+<section class="entry">
+  <header>
+    <div class="entrydetails">
+      <div class="title">{{ include.title }}</div>
+      {%- if include.detail %}
+      <div class="authors">{{ include.detail }}</div>
+      {%- endif %}
+      {%- if include.venue %}
+      <div class="venue">{{ include.venue }}</div>
+      {%- endif %}
+      {%- if include.link %}
+      <div class="links"><a href="{{ include.link }}" target="_blank" rel="noopener noreferrer">{{ include.link_text }}</a></div>
+      {%- endif %}
+    </div>
+  </header>
+</section>
+</section>

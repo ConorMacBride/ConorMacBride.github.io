@@ -1,10 +1,16 @@
 {%- comment -%}
   One talk from the talks collection. Parameter:
     item  the talk
-  Links open in a new tab, including links to files on this site.
+
+  Links: `post` (a page on this site, labelled with `post_label`, default
+  "Summary"), then project, paper, slides and recording.
 {%- endcomment -%}
 {%- assign item = include.item -%}
 {%- assign links = "" | split: "" -%}
+{%- if item.post -%}
+  {%- capture link %}<a href="{{ item.post }}">{{ item.post_label | default: "Summary" }}</a>{% endcapture -%}
+  {%- assign links = links | push: link -%}
+{%- endif -%}
 {%- if item.project -%}
   {%- capture link %}<a href="{{ item.project }}" target="_blank" rel="noopener noreferrer">Project</a>{% endcapture -%}
   {%- assign links = links | push: link -%}
@@ -24,18 +30,19 @@
 <section class="entry">
   <header>
     <div class="entrydetails">
-      <div class="date">{{ item.group }}, {{ item.date | date: "%b %Y" }}, {{ item.duration }}</div>
       <div class="title">{{ item.title }}</div>
+      {%- if item.authors %}
       <div class="authors">{{ item.authors }}</div>
-      <div class="links">{{ links | join: "&ensp;" }}</div>
+      {%- endif %}
+      <div class="venue">{{ item.group }}, {{ item.date | date: "%b %Y" }}, {{ item.duration }}</div>
+      {%- if links.size > 0 %}
+      <div class="links">{{ links | join: " " }}</div>
+      {%- endif %}
     </div>
   </header>
   {%- if item.content.size > 1 %}
   <div class="description">
     {{ item.content | markdownify }}
   </div>
-  {%- endif %}
-  {%- if item.link %}
-  <a class="toggle-expand link" href="{{ item.link }}" aria-label="Read more" target="_blank" rel="noopener noreferrer"></a>
   {%- endif %}
 </section>

@@ -10,11 +10,11 @@ div.cv {
     padding: 2.4rem 0;
     border-top: 1px solid var(--rule);
 
-    &:first-child {
+    &:first-of-type {
       border-top: none;
     }
 
-    > h1.title {
+    > h2.title {
       margin: 0 0 2rem;
       padding: 0;
       font-size: 3rem;
@@ -31,7 +31,7 @@ div.cv {
     column-gap: 4.8rem;
     padding: 4rem 0;
 
-    > h1.title {
+    > h2.title {
       position: sticky;
       top: 2.4rem;
       align-self: start;
@@ -42,11 +42,19 @@ div.cv {
 
 // Keep dates close to the text they belong to.
 div.cv .entries {
-  max-width: 80rem;
+  max-width: 72rem;
 }
 
-// Publications page: line the list up with its heading.
-div.pagecontainer > section.publications {
-  max-width: 80rem;
-  padding: 0 1rem;
+div.certifications {
+  display: flex;
+  gap: 2.4rem;
+
+  div.certification {
+    width: 20rem;
+
+    img {
+      max-height: 100%;
+      max-width: 100%;
+    }
+  }
 }

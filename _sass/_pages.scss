@@ -12,6 +12,27 @@ div.pagecontainer {
   }
 }
 
+// Publications page: the heading with the ORCID link beside it, and the
+// list lined up with the heading.
+div.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.6rem;
+  max-width: 80rem;
+  padding-right: 1rem;
+
+  p.links {
+    margin: 0;
+  }
+}
+
+div.pagecontainer > section.publications {
+  max-width: 80rem;
+  padding: 0 1rem;
+}
+
 // Blog index
 ul.blog {
   list-style-type: none;

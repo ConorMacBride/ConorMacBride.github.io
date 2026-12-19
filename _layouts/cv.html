@@ -6,32 +6,33 @@ layout: default
   sits in a column on the left of its entries (see _sass/_cv.scss).
 {%- endcomment -%}
 <div class="cv">
+  <h1 class="visually-hidden">CV</h1>
   <section id="experience" class="experience">
-    <h1 class="title">Experience</h1>
+    <h2 class="title">Experience</h2>
     <div class="entries">
       {%- for group in site.data.grouped_experience %}
-      {% include entry.html entry=group full=true %}
+      {% include entry.html entry=group %}
       {%- endfor %}
     </div>
   </section>
   <section id="education">
-    <h1 class="title">Education</h1>
+    <h2 class="title">Education</h2>
     <div class="entries">
       {%- for group in site.data.grouped_education %}
-      {% include entry.html entry=group full=true %}
+      {% include entry.html entry=group %}
       {%- endfor %}
     </div>
   </section>
   <section id="volunteering">
-    <h1 class="title">Volunteering</h1>
+    <h2 class="title">Volunteering</h2>
     <div class="entries">
       {%- for group in site.data.grouped_volunteering %}
-      {% include entry.html entry=group full=true %}
+      {% include entry.html entry=group %}
       {%- endfor %}
     </div>
   </section>
   <section id="certifications">
-    <h1 class="title">Certifications</h1>
+    <h2 class="title">Certifications</h2>
     <div class="certifications">
       <div class="certification">
         <a href="https://www.credly.com/badges/bd9b0930-bb38-44c4-9a96-a4592e6aa6da" target="_blank" rel="noopener noreferrer">

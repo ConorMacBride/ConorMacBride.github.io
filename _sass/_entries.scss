@@ -1,17 +1,21 @@
 // Entries: CV roles and degrees, publications and talks. Open blocks
-// separated by hairlines. Nested entries (the thesis, papers and talks
-// inside a degree) hang off a rule on the left.
+// separated by hairlines. Nested items (a thesis, papers and talks inside
+// a degree) hang off a rule on the left.
+//
+// Levels in a CV entry, each set apart by size, weight or colour:
+//   h2   section, e.g. Experience (in _cv.scss)          3rem, light
+//   h3   organisation (.org)                             2.2rem, bold
+//        role (.role), dates (.dates) on the right       1.8rem, regular / grey
+//   h4   a subheading in the entry's text: a project,
+//        Thesis, Publications, Talks                     1.6rem, bold
+//        nested item: title, authors, venue, links       1.7rem medium, then grey
 @use "tokens" as *;
 
 section.entry {
   position: relative;
-  padding-top: 2.4rem;
+  padding-top: 2.8rem;
   padding-bottom: 4.8rem;  // room for the "Read more" control
   border-top: 1px solid var(--rule);
-
-  details summary {
-    padding-left: 1.6rem;
-  }
 }
 
 // No rule above the first entry in a list.
@@ -23,17 +27,16 @@ section.entry:first-of-type {
 // Entries without a "Read more" control.
 section.entry.never-collapse,
 section.entry.no-content,
-section.sub-group > section.entry,
 section.publications > section.entry {
-  padding-bottom: 2.4rem;
+  padding-bottom: 2.8rem;
 }
 
-// Entries nested inside another entry, e.g. a thesis inside a degree.
+// Nested items: a thesis, papers or talks inside a degree.
 section.sub-group {
   display: flex;
   flex-direction: column;
   row-gap: 2rem;
-  margin: 1.6rem 0;
+  margin: 0;
   padding-left: 1.6rem;
   border-left: 2px solid var(--rule);
 
@@ -43,92 +46,90 @@ section.sub-group {
   }
 }
 
-// Publications heading with its "1st author | see all" note.
-section.publications > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-section.publications h2,
-section.entry div.description + h2 {
-  padding: 0;
-  margin: 2.8rem 0 0;
-  font-size: 2rem;
-  font-weight: 500;
-}
-
-section.publications .filter {
-  margin: 0;
-  font-size: 1.5rem;
-}
-
-// Entry headings: organisation, then each role with its dates on the
-// right. Publications and talks: journal or event, title, authors, links.
+// Entry header: organisation, then each role with its dates. Nested
+// items: title, authors, venue and links.
 section.entry header div.entrydetails {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 2.4rem;
   align-items: baseline;
 
-  div.heading-above {
+  > * {
     grid-column: 1 / -1;
-    margin-bottom: 0.4rem;
-    font-size: 2rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  h3.org {
+    margin-bottom: 0.6rem;
+    font-size: 2.2rem;
     font-weight: 700;
+    line-height: 1.25;
     color: var(--heading);
   }
 
-  div.heading {
-    font-size: 1.8rem;
+  // An entry with no organisation uses its role as the heading, with the
+  // dates beside it.
+  h3.org.role {
+    grid-column: 1;
+    margin-bottom: 0;
   }
 
-  div.heading-below {
+  p.role {
+    grid-column: 1;
+    font-size: 1.8rem;
+    line-height: 1.35;
+  }
+
+  p.dates {
+    grid-column: 2;
     font-size: 1.6rem;
     font-weight: 300;
+    line-height: 1.35;
     color: var(--entry-meta);
     text-align: right;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
 
-  div.date,
-  div.title,
-  div.authors,
-  div.links {
-    grid-column: 1 / -1;
-  }
-
-  div.date {
-    font-size: 1.4rem;
-    font-weight: 500;
-    color: var(--entry-meta);
-  }
-
   div.title {
-    margin: 0.2rem 0;
     font-size: 1.7rem;
     font-weight: 500;
     line-height: 1.35;
+    color: var(--heading);
+  }
+
+  div.authors,
+  div.venue {
+    margin-top: 0.2rem;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    color: var(--entry-meta);
   }
 
   div.authors {
-    font-size: 1.5rem;
     font-weight: 300;
-    color: var(--entry-meta);
-    line-height: 1.4;
+
+    em {
+      font-style: normal;
+      font-weight: 500;
+      color: var(--text);
+    }
+  }
+
+  // Journal or event, in italics as in a reference list.
+  div.venue {
+    font-style: italic;
   }
 
   div.links {
-    margin-top: 0.4rem;
-    font-size: 1.5rem;
-    font-weight: 500;
+    margin-top: 0.8rem;
   }
 }
 
 // Further roles in a group start a little lower.
-div.details > header + div.description + header {
-  margin-top: 2.4rem;
+div.details > div.description + header {
+  margin-top: 2.8rem;
 }
 
 // Narrow screens: dates under the role.
@@ -136,7 +137,8 @@ div.details > header + div.description + header {
   section.entry header div.entrydetails {
     grid-template-columns: minmax(0, 1fr);
 
-    div.heading-below {
+    p.dates {
+      grid-column: 1;
       text-align: left;
     }
   }
@@ -150,10 +152,12 @@ section.entry div.details {
 section.entry div.description {
   position: relative;
   width: 100%;
+  margin-top: 1.2rem;
   font-family: $font-prose;
 
   > p,
-  > ul {
+  > ul,
+  > ol {
     max-width: $measure;
   }
 
@@ -161,36 +165,109 @@ section.entry div.description {
     margin: 1rem 0;
   }
 
+  > :first-child {
+    margin-top: 0;
+  }
+
   > ul {
     padding-left: 2rem;
   }
 
-  h3 {
-    margin: 2rem 0 0.4rem;
-    padding: 0;
-    font-size: 1.7rem;
-    font-weight: 500;
+  li + li {
+    margin-top: 0.4rem;
+  }
+
+  // A line that belongs with the role above, e.g. a department.
+  > p.affiliation {
+    margin-top: -0.6rem;
+    font-size: 1.5rem;
+    color: var(--entry-meta);
+  }
+
+  > h4 {
+    margin: 2.8rem 0 0.8rem;
   }
 }
 
-section.publications div.description > p {
-  margin-bottom: 0;
-}
-
-section.entry a.toggle-expand.link {
-  margin-top: 0.8rem;
-}
-
-section.publications a.toggle-expand.link {
+// Subheadings inside an entry: bold and smaller than the role, so they
+// read as part of the entry rather than a new one. A duration in italics
+// after the heading is shown in grey instead.
+section.entry div.description > h4,
+div.sub-heading h4 {
   padding: 0;
+  font-family: $font-sans;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--heading);
+
+  em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--entry-meta);
+  }
+}
+
+// A subheading with links beside it, e.g. Publications with "See all".
+div.sub-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.6rem;
+  margin: 2.8rem 0 1.2rem;
+
+  h4 {
+    margin: 0;
+  }
+
+  p.links {
+    margin: 0;
+  }
+
+  .note {
+    font-size: 1.4rem;
+    color: var(--entry-meta);
+  }
+}
+
+// Rows of links (Publisher, ADS, arXiv; See all; ORCID): small outlined
+// buttons, so they read as actions rather than more text.
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: $font-sans;
+
+  a:link,
+  a:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.6rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.3rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--link);
+  }
+
+  a:hover {
+    border-color: var(--link-underline);
+  }
+
+  img {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
 }
 
 // Grouped roles at one organisation: the merged header summarises the
 // group while it is collapsed; the unmerged headers show inside it.
 header.merged {
   display: none;
-}
-
-header.unmerged .heading-above {
-  margin-bottom: 1.2rem;
 }
