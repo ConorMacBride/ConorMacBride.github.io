@@ -38,7 +38,7 @@ The experience, education and volunteering conventions are implemented in `_plug
 
 - Entries are **grouped by `organisation`**, so several roles at one employer render as one block. `organisation: n/a` hides the organisation heading.
 - `date` is the **end** date. A year above ~2128 (the convention is `9999-MM-01`) renders as "Present". Entries sort by `date` descending, so the month in `9999-MM` orders current roles among themselves.
-- Entry bodies are Liquid then Markdown, so `{{ site.gh }}` (GitHub icon) and `{% include publications.html context="phd" %}` work inside them.
+- Entry bodies are Liquid then Markdown, so includes such as `{% include icons/github.svg %}` and `{% include publications.html context="phd" %}` work inside them.
 - `homepage: true` shows the group on the home page's left column. Defaults for each collection are set in `_config.yml`.
 
 Other pieces:

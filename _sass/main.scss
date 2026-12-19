@@ -39,6 +39,16 @@ details {
     margin: 1rem 0;
 }
 
+/* Inline SVG icons, sized and aligned like the Font Awesome webfont they replace */
+.icon {
+    display: inline-block;
+    height: 1em;
+    width: auto;
+    overflow: visible;
+    vertical-align: -0.125em;
+    fill: currentColor;
+}
+
 .nobg {
     background: none !important;
     border: none !important;
@@ -124,7 +134,7 @@ nav ul {
 nav ul li {
     align-content: center;
 }
-div.profile nav ul li a:not(:has(i)) {
+div.profile nav ul li a:not(:has(.icon)) {
     font-size: 1.6rem;
 }
 div.profile nav ul li.active a {
@@ -510,7 +520,7 @@ div#postnav > div a {
         a {
             font-size: 2rem;
         }
-        a:not(:has(i)) {
+        a:not(:has(.icon)) {
             padding: 0 0.3rem;
             font-size: 1.6rem;
         }
