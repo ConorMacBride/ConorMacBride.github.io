@@ -1,0 +1,107 @@
+// "Read more" for long entries, built from a hidden checkbox:
+//
+//   <input class="expand-state" type="checkbox" id="…">
+//   <header>…</header>
+//   <div class="details">…</div>
+//   <label class="toggle-expand" for="…"></label>
+//
+// Unchecked, the details are hidden. Wide screens show entries in full.
+@use "tokens" as *;
+
+.expand-state {
+  display: none;
+}
+
+.expand-state + header + .details {
+  max-height: 0rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.toggle-expand {
+  display: block;
+  text-align: center;
+  font-family: $font-condensed;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1.6rem;
+  padding: 1.6rem 0;
+}
+
+section > .toggle-expand::before {
+  content: "Read More";
+  color: var(--toggle-text);
+}
+
+// The whole header toggles the entry; the bottom label sits in the padding.
+div.container section.entry header label.toggle-expand {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+div.container label.toggle-expand {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+// Fades out the last lines of a collapsed publication or talk.
+div.fade-out {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  animation: fadein ease-in 1;
+  animation-duration: 0.3s;
+  background: linear-gradient(rgba(var(--fade-rgb), 0) 0%, rgba(var(--fade-rgb), 1) 100%);
+}
+
+// Until the CV script has collapsed them, hide experience details on
+// narrow screens so they don't flash open.
+@include below($bp-columns) {
+  section.experience,
+  section.volunteering {
+    div.details {
+      display: none;
+    }
+  }
+}
+
+@include expanded {
+  section.entry.hide-read-more {
+    padding: 1rem;
+  }
+
+  section.entry header label.toggle-expand {
+    display: none;
+  }
+
+  section.sub-group section.entry .toggle-expand {
+    padding: 0;
+  }
+
+  section.hide-read-more div.details {
+    max-height: 100%;
+  }
+
+  .expand-state + header + .details {
+    max-height: 10rem;
+  }
+
+  .toggle-expand.noexpand {
+    display: none;
+  }
+}

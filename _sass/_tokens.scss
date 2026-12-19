@@ -1,0 +1,38 @@
+// Shared values: fonts, sizes and breakpoints. Partials load this with
+// `@use "tokens" as *;`. Colours live in _colors.scss as custom properties.
+
+$font-sans: "Roboto", sans-serif;
+$font-condensed: "Roboto Condensed", sans-serif;
+$font-prose: "Open Sans", sans-serif;
+
+$max-width: 1200px;
+$radius: 0.8rem;
+
+// Breakpoints, as the first width a layout applies from.
+$bp-header: 641px;      // header puts the photo beside the name
+$bp-expanded: 749px;    // portrait tablets show CV entries in full
+$bp-columns: 961px;     // home and CV pages use two columns
+$bp-wide-page: 1056px;  // posts get wide side margins
+
+// From a breakpoint up.
+@mixin from($min) {
+  @media screen and (min-width: $min) {
+    @content;
+  }
+}
+
+// Below a breakpoint.
+@mixin below($min) {
+  @media screen and (max-width: $min - 1px) {
+    @content;
+  }
+}
+
+// Wide enough to show CV entries in full: tablets in portrait, or any
+// screen from the two-column breakpoint.
+@mixin expanded {
+  @media screen and (min-width: $bp-expanded) and (orientation: portrait),
+    screen and (min-width: $bp-columns) {
+    @content;
+  }
+}

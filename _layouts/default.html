@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <link rel="stylesheet" href="/assets/css/styles.css">
-  {% if page.url != "/" %}<link rel="stylesheet" href="/assets/css/navbar.css">{% endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <!-- Icons: Font Awesome Free 5.3.1 by @fontawesome, https://fontawesome.com, CC BY 4.0 -->
@@ -22,7 +21,7 @@
     media="(prefers-color-scheme: dark)" />
 </head>
 <body>
-  <header>
+  <header{% unless page.url == "/" %} class="compact"{% endunless %}>
     <div class="header-container">
     <div class="picture"><img src="{{ site.images }}/{{ site.profile_picture }}" alt="Conor MacBride" /></div>
     <div class="profile">

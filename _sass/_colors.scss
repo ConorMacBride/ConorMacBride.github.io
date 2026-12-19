@@ -1,0 +1,56 @@
+// Colour scheme. Components only use these custom properties, so dark mode
+// is a second set of values rather than a second set of rules.
+
+:root {
+  --page-bg: #fff;
+  --text: #000;
+  --heading: #444;
+  --link: #000;
+  --rule: #aaa;
+
+  --header-bg: #eee;
+  --header-border: 1px solid #aaa;
+  --headline: #444;
+  --nav-link: #444;
+  --nav-active: #000;
+
+  --entry-bg: #eee;
+  --entry-border: #aaa;
+  --subentry-bg: #f9f9f9;
+  --subentry-border: #ddd;
+  --entry-label: #222;  // organisation, journal and date lines
+  --entry-meta: #555;   // dates and author lists
+  --toggle-text: #000;
+  --fade-rgb: 238, 238, 238;  // --entry-bg as RGB, for the read-more fade
+
+  --post-nav: #444;
+  --blog-title-hover: #666;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #000;
+    --text: #eee;
+    --heading: #ddd;
+    --link: #eee;
+    --rule: #222;
+
+    --header-bg: #222;
+    --header-border: none;
+    --headline: #eee;
+    --nav-link: #bbb;
+    --nav-active: #fff;
+
+    --entry-bg: #111;
+    --entry-border: #222;
+    --subentry-bg: #000;
+    --subentry-border: #222;
+    --entry-label: #ccc;
+    --entry-meta: #aaa;
+    --toggle-text: #ddd;
+    --fade-rgb: 17, 17, 17;
+
+    --post-nav: #ccc;
+    --blog-title-hover: #aaa;
+  }
+}

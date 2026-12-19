@@ -1,3 +1,10 @@
 ---
 ---
-@import "main";
+// Entry point for the site's single stylesheet. The partials are in _sass/.
+@use "colors";
+@use "base";
+@use "header";
+@use "layout";
+@use "entries";
+@use "expander";
+@use "pages";
