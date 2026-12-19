@@ -63,13 +63,9 @@ div.column {
   }
 }
 
-// Single-column order: home shows the bio first; the CV shows experience first.
+// Single-column order: home shows the bio first.
 section#column-right { order: 1; }
 section#column-left { order: 2; }
-section#experience { order: 1; }
-section#education { order: 2; }
-section#certifications { order: 3; }
-section#volunteering { order: 4; }
 
 section#column-left > a {
   text-decoration: none;
@@ -115,18 +111,11 @@ div.certifications {
       div.column.right { width: calc(65% - 1.2rem); }
       div.column.left { width: calc(35% - 1.2rem); }
     }
-
-    &.cv {
-      div.column.right { width: calc(60% - 1.2rem); }
-      div.column.left { width: calc(40% - 1.2rem); }
-    }
   }
 
-  // Two-column order: education (or the home summary) on the left.
-  section#column-left,
-  section#education { order: 1; }
-  section#column-right,
-  section#experience { order: 2; }
+  // Two-column order: the home summary on the left.
+  section#column-left { order: 1; }
+  section#column-right { order: 2; }
 
   div.certifications {
     justify-content: left;

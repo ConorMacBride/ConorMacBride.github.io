@@ -104,7 +104,7 @@ module Jekyll
           if start_str == latest_str
             start_str
           else
-            "#{start_str} &mdash; #{latest_str}"
+            "#{start_str} &ndash; #{latest_str}"
           end
 
         group_has_content = items.any? { |i| (i.content || '').strip.length > 20 }
@@ -135,7 +135,7 @@ module Jekyll
             if start_str_i == end_str_i || end_str_i.empty?
               start_str_i
             else
-              "#{start_str_i} &mdash; #{end_str_i}"
+              "#{start_str_i} &ndash; #{end_str_i}"
             end
 
           raw_content = doc_item.content || ''

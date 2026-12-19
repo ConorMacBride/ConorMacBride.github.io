@@ -22,7 +22,7 @@
 {%- if ent.organisation_upcase == "N/A" -%}
   {%- assign organisation = nil -%}
 {%- else -%}
-  {%- assign organisation = ent.organisation_upcase -%}
+  {%- assign organisation = ent.organisation -%}
 {%- endif -%}
 
 {%- capture classes -%}
