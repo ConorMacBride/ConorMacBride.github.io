@@ -3,7 +3,11 @@
 
 $font-sans: "Roboto", sans-serif;
 $font-condensed: "Roboto Condensed", sans-serif;
-$font-prose: "Open Sans", sans-serif;
+$font-prose: "Roboto", sans-serif;
+$font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+// Longest comfortable line of running text.
+$measure: 68ch;
 
 $max-width: 1200px;
 $radius: 0.8rem;

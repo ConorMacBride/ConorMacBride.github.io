@@ -109,6 +109,12 @@ section.entry div.description {
   position: relative;
   width: 100%;
   font-family: $font-prose;
+
+  > p,
+  > ul,
+  > ol {
+    max-width: $measure;
+  }
 }
 
 section.publications div.description > p {

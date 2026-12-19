@@ -106,8 +106,11 @@ div#postnav {
   }
 }
 
+// Posts and lists keep a readable line length, centred in the page.
 @include from($bp-wide-page) {
   div.pagecontainer {
-    padding: 3.2rem 16rem;
+    max-width: 74ch;
+    margin: 0 auto;
+    padding: 3.2rem 0;
   }
 }
