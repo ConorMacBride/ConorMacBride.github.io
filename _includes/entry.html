@@ -7,6 +7,8 @@
     entry  a group from site.data.grouped_<collection>
     full   true on the CV: every role with its description, collapsible
            behind "Read more" on narrow screens (see _sass/_expander.scss).
+           Entries with noexpand start collapsed there and are always open
+           in the two-column layout.
            false on the home page: the group heading only, linking to the CV.
 {%- endcomment -%}
 {%- assign ent = include.entry -%}
@@ -45,7 +47,7 @@
 {%- else -%}
 <section id="{{ ent.itemid }}" class="{{ classes }}">
   {%- if collapsible %}
-  <input checked type="checkbox" id="{{ ent.expand_id }}" class="expand-state" aria-hidden="true" onchange="scrollToBlock('{{ ent.itemid }}')">
+  <input{% unless noexpand %} checked{% endunless %} type="checkbox" id="{{ ent.expand_id }}" class="expand-state" aria-hidden="true" onchange="scrollToBlock('{{ ent.itemid }}')">
   {%- endif %}
   {%- if is_group and mobcollapse %}
   <header class="merged">

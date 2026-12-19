@@ -10,8 +10,8 @@ $radius: 0.8rem;
 
 // Breakpoints, as the first width a layout applies from.
 $bp-header: 641px;      // header puts the photo beside the name
-$bp-expanded: 749px;    // portrait tablets show CV entries in full
-$bp-columns: 961px;     // home and CV pages use two columns
+$bp-tablet: 749px;      // larger header name and page margins
+$bp-columns: 961px;     // two columns; CV entries shown in full
 $bp-wide-page: 1056px;  // posts get wide side margins
 
 // From a breakpoint up.
@@ -24,15 +24,6 @@ $bp-wide-page: 1056px;  // posts get wide side margins
 // Below a breakpoint.
 @mixin below($min) {
   @media screen and (max-width: $min - 1px) {
-    @content;
-  }
-}
-
-// Wide enough to show CV entries in full: tablets in portrait, or any
-// screen from the two-column breakpoint.
-@mixin expanded {
-  @media screen and (min-width: $bp-expanded) and (orientation: portrait),
-    screen and (min-width: $bp-columns) {
     @content;
   }
 }

@@ -74,7 +74,7 @@ div#postnav {
   }
 }
 
-@include expanded {
+@include from($bp-tablet) {
   div.pagecontainer {
     padding: 2rem 4rem;
   }

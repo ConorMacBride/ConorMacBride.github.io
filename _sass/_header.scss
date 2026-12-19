@@ -130,7 +130,7 @@ div.profile {
   }
 }
 
-@include expanded {
+@include from($bp-tablet) {
   body > header div.profile div.name {
     font-size: 5.3rem;
   }

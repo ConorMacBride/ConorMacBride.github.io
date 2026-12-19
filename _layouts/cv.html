@@ -51,24 +51,4 @@ layout: default
       window.scrollTo({left: 0, top: top, behavior: "smooth"});
     }
   }
-
-  // Start "noexpand" entries collapsed on narrow screens, then reveal the
-  // experience details hidden by CSS to avoid a flash of open entries.
-  function mobileCollapse() {
-    var w = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
-    if (w < 961) {
-      var labels = document.getElementsByClassName("noexpand");
-      for (var i = 0; i < labels.length; ++i) {
-        document.getElementById(labels[i].getAttribute("for")).checked = false;
-      }
-    }
-    var entries = document.getElementsByClassName("experience")[0].getElementsByClassName("entry");
-    for (var i = 0; i < entries.length; ++i) {
-      var details = entries[i].getElementsByClassName("details");
-      if (details.length > 0) {
-        details[0].style.display = "block";
-      }
-    }
-  }
-  mobileCollapse();
 </script>
