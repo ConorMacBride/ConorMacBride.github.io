@@ -1,8 +1,8 @@
 // Site header: photo, name, job title and navigation.
 //
-// Narrow screens stack everything in the centre. From $bp-header the photo
-// sits beside the name. On every page except the home page the header has
-// the `compact` class, which shrinks it to one bar on narrow screens.
+// The home page has the full header: photo, name and job title. Every
+// other page has the `compact` class: one slim bar with a small photo and
+// the name, which links home, beside the navigation.
 @use "tokens" as *;
 
 body > header {
@@ -10,179 +10,146 @@ body > header {
   background-color: var(--header-bg);
   margin: 0;
   border-bottom: var(--header-border);
-
-  .picture {
-    max-width: 50vw;
-    margin: 0 auto 3.2rem;
-
-    img {
-      max-height: 100%;
-      max-width: 100%;
-      border-radius: 50%;
-      display: block;
-    }
-  }
-
-  nav {
-    margin: 3.2rem 0 0;
-  }
 }
 
 div.header-container {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 2.4rem;
+  width: 96%;
   max-width: $max-width;
   margin: 0 auto;
   padding: 3.2rem 0;
 }
 
+body > header .picture img {
+  display: block;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 50%;
+}
+
 div.profile {
-  height: auto;
   text-align: center;
 
-  div.name {
-    font-size: 10vw;
+  a.name {
+    display: block;
+    font-size: clamp(3.2rem, 10vw, 5.3rem);
+    line-height: 1.1;
+    color: inherit;
+    text-decoration: none;
 
     img {
       display: none;
     }
 
     span.title {
-      font-weight: lighter;
+      font-weight: 300;
     }
 
     span.lastname {
-      font-weight: bold;
+      font-weight: 700;
     }
   }
 
   div.headline {
-    font-size: 7vw;
-    font-weight: 200;
+    margin-top: 0.4rem;
+    font-size: 2.6rem;
+    font-weight: 300;
     color: var(--headline);
   }
 
-  nav ul li {
-    a {
-      font-size: 1.9rem;
-      color: var(--nav-link);
-      text-decoration: none;
-      text-underline-position: under;
-      text-decoration-thickness: 0.16rem;
+  nav {
+    margin-top: 2.4rem;
+  }
 
-      &:hover {
-        text-decoration: underline;
-      }
+  nav ul {
+    column-gap: 2rem;
+    flex-wrap: wrap;
+  }
 
-      &:not(:has(.icon)) {
-        font-size: 1.6rem;
+  nav ul li a {
+    font-size: 1.9rem;
+    color: var(--nav-link);
+    text-decoration: none;
+    text-underline-offset: 0.4em;
+    text-decoration-thickness: 0.16rem;
+
+    &:hover {
+      color: var(--nav-active);
+    }
+
+    &:not(:has(.icon)) {
+      font-size: 1.6rem;
+    }
+  }
+
+  nav ul li.active a {
+    color: var(--nav-active);
+    text-decoration: underline;
+  }
+}
+
+// Full header from $bp-header: photo on the left, name and navigation
+// against the right edge.
+@include from($bp-header) {
+  div.header-container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  div.profile {
+    text-align: right;
+
+    nav ul {
+      justify-content: flex-end;
+    }
+  }
+}
+
+// Slim bar on every page but the home page.
+body > header.compact {
+  div.header-container {
+    padding: 1.2rem 0;
+  }
+
+  div.picture,
+  div.headline {
+    display: none;
+  }
+
+  div.profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 0.8rem;
+    width: 100%;
+
+    a.name {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 2.4rem;
+
+      img {
+        display: block;
+        width: 3.6rem;
+        height: 3.6rem;
+        border-radius: 50%;
+        margin-right: 0.6rem;
       }
     }
 
-    &.active a {
-      color: var(--nav-active);
-      text-decoration: underline;
+    nav {
+      margin: 0;
     }
   }
 }
 
 @include from($bp-header) {
-  // Photo on the left, name and navigation against the right edge.
-  div.header-container {
-    height: 18rem;
+  body > header.compact div.profile {
     flex-direction: row;
     justify-content: space-between;
-    width: 96%;
-  }
-
-  body > header {
-    .picture {
-      max-width: revert;
-      margin: revert;
-    }
-
-    div.profile {
-      align-content: center;
-      text-align: right;
-      white-space: nowrap;
-
-      div.name {
-        font-size: 6vw;
-        padding: 0;
-      }
-    }
-  }
-
-  div.profile {
-    div.headline {
-      font-size: 2.7rem;
-    }
-
-    nav {
-      ul {
-        justify-content: right;
-      }
-
-      a:not(:has(.icon)) {
-        padding: 0 0.3rem;
-      }
-    }
-  }
-}
-
-@include from($bp-tablet) {
-  body > header div.profile div.name {
-    font-size: 5.3rem;
-  }
-}
-
-// One-bar header on narrow screens: small photo beside the name, no job
-// title, navigation underneath.
-@include below($bp-header) {
-  body > header.compact {
-    div.header-container {
-      padding: 0.5rem 1rem;
-      height: inherit;
-    }
-
-    div.picture {
-      display: none;
-    }
-
-    div.profile {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      width: 100%;
-
-      div.name {
-        font-size: 2.4rem;
-        padding: 0;
-        line-height: 4.8rem;
-        display: flex;
-        align-items: center;
-        align-self: center;
-        gap: 6px;
-
-        img {
-          display: inline;
-          height: 3.5rem;
-          border-radius: 50%;
-          margin-right: 0.8rem;
-        }
-      }
-
-      div.headline {
-        display: none;
-      }
-
-      nav {
-        width: auto;
-        line-height: 4.8rem;
-        max-height: 4.8rem;
-        padding: 0;
-        margin: inherit;
-      }
-    }
   }
 }
