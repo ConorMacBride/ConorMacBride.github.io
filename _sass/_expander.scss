@@ -1,62 +1,88 @@
 // "Read more" for long entries, built from a hidden checkbox:
 //
 //   <input class="expand-state" type="checkbox" id="…">
-//   <header>…</header>            (a group adds <header class="merged">)
-//   <div class="details">…</div>
+//   <header>…</header>                  organisation and first role
+//   <div class="details">
+//     <div class="description">…</div>   collapses
+//     <header>…</header>                 a further role, always shown
+//     <div class="description">…</div>   collapses
+//   </div>
 //   <label class="toggle-expand" for="…"></label>
 //
-// Unchecked, the details are hidden. See _includes/entry.html.
+// Unchecked, only the descriptions are hidden, so every role and its dates
+// still show: the CV's timeline never looks like it has gaps. Browsers
+// that support interpolate-size animate the descriptions to their real
+// height; others open them at once. See _includes/entry.html.
 @use "tokens" as *;
 
 .expand-state {
   display: none;
 }
 
-.expand-state + header + .details {
-  max-height: 0rem;
-  overflow: hidden;
-  transition: all 0.3s ease;
+.expand-state ~ .details {
+  > .description {
+    interpolate-size: allow-keywords;
+    overflow: hidden;
+    transition: height 0.3s ease, margin-top 0.3s ease;
+    // Room for focus outlines, which overflow: hidden would cut off.
+    margin-inline: -0.4rem;
+    padding-inline: 0.4rem;
+  }
+
+  > header {
+    transition: margin-top 0.3s ease;
+  }
+}
+
+// Closed: descriptions take no space, and the roles sit together as a list.
+.expand-state:not(:checked) ~ .details {
+  > .description {
+    height: 0;
+    margin-top: 0;
+  }
+
+  > .description + header {
+    margin-top: $space-in-entry;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expand-state ~ .details > * {
+    transition: none;
+  }
 }
 
 .toggle-expand {
   display: block;
-  text-align: center;
-  font-family: $font-condensed;
-  text-transform: uppercase;
   cursor: pointer;
-  text-decoration: none;
-  font-size: 1.6rem;
-  padding: 1.6rem 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  padding: 1.2rem 0;
 }
 
 section > .toggle-expand::before {
-  content: "Read More";
+  content: "Read more";
   color: var(--toggle-text);
-}
-
-// Checked: open. A collapsed group shows its merged header instead.
-.expand-state:checked + header + .details {
-  max-height: 120rem;
-}
-
-.expand-state:not(:checked) + header.merged {
-  display: block;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.3em;
 }
 
 .expand-state:checked ~ label.toggle-expand::before {
-  content: "Read Less";
+  content: "Read less";
 }
 
-// The whole header toggles the entry; the bottom label sits in the padding.
-div.container section.entry header label.toggle-expand {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
+// Tapping any role toggles the entry; the bottom label sits in the padding.
+section.entry header {
+  position: relative;
+
+  label.toggle-expand {
+    position: absolute;
+    inset: 0;
+  }
 }
 
-div.container label.toggle-expand {
+section.entry > label.toggle-expand {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -65,28 +91,26 @@ div.container label.toggle-expand {
 
 // From the two-column layout, entries marked noexpand are always shown in
 // full with no control, whatever their checkbox says. Below it they start
-// collapsed, because their checkbox starts unchecked.
+// closed, because their checkbox starts unchecked.
 @include from($bp-columns) {
   section.entry.hide-read-more {
-    padding: 1rem;
+    padding-bottom: 2.8rem;
   }
 
-  section.hide-read-more {
-    > .expand-state ~ .details {
-      max-height: none;
+  section.hide-read-more > .expand-state ~ .details {
+    > .description {
+      height: auto;
+      margin-top: $space-in-entry;
+      overflow: visible;
     }
 
-    > .expand-state ~ header.merged {
-      display: none;
+    > .description + header {
+      margin-top: $space-between-roles;
     }
   }
 
   section.entry header label.toggle-expand,
   .toggle-expand.noexpand {
     display: none;
-  }
-
-  section.sub-group section.entry .toggle-expand {
-    padding: 0;
   }
 }

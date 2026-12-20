@@ -4,9 +4,9 @@
     context  matches the `context` field of the publications to show
 {%- endcomment -%}
 <section class="publications">
-  <div>
-    <h2>Publications</h2>
-    <p class="filter"><strong>1<sup>st</sup> author</strong> | <a href="/publications/">see all</a></p>
+  <div class="sub-heading">
+    <h4>Publications</h4>
+    <p class="link-buttons"><span class="note">1<sup>st</sup> author</span> <a href="{% link publications.html %}">See all</a> {% include orcid-link.html %}</p>
   </div>
   <section class="sub-group">
   {%- assign publications = site.publications | sort: "date" | reverse -%}

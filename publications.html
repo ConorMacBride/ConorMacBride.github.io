@@ -4,8 +4,11 @@ title: Publications
 permalink: /publications/
 ---
 <div class="pagecontainer">
-  <h1 id="publications">Publications</h1>
-  <section id="single-column" class="publications">
+  <div class="page-heading">
+    <h1 id="publications">Publications</h1>
+    <p class="link-buttons">{% include orcid-link.html %}</p>
+  </div>
+  <section class="publications">
   {%- assign publications = site.publications | sort: "date" | reverse -%}
   {%- for item in publications %}
     {% include publication.html item=item %}

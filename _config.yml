@@ -9,11 +9,13 @@ description: >-
 url: "https://macbride.me" # the base hostname & protocol for your site, e.g. http://example.com
 linkedin_username: conormacbride
 github_username: ConorMacBride
+orcid: 0000-0002-9901-8723
 social:
   name: Conor MacBride
   links:
     - https://www.linkedin.com/in/conormacbride/
     - https://github.com/ConorMacBride
+    - https://orcid.org/0000-0002-9901-8723
 twitter:
   card: summary_large_image
 logo: /assets/images/conor.jpeg
@@ -59,7 +61,6 @@ defaults:
       path: ""
     values:
       subentry: false
-      link: false
       mobcollapse: true
       image: /assets/images/default-card.png
       mathjax: false

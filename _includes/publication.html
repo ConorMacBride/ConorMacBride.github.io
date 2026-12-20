@@ -1,10 +1,17 @@
 {%- comment -%}
   One publication from the publications collection. Parameter:
     item  the publication
-  Links open in a new tab, including links to files on this site.
+
+  Links: `post` (a page on this site about the paper) comes first,
+  labelled with `post_label` (default "Summary"). Then GitHub, the
+  publisher, ADS and arXiv, which open in a new tab.
 {%- endcomment -%}
 {%- assign item = include.item -%}
 {%- assign links = "" | split: "" -%}
+{%- if item.post -%}
+  {%- capture link %}<a href="{{ item.post }}">{{ item.post_label | default: "Summary" }}</a>{% endcapture -%}
+  {%- assign links = links | push: link -%}
+{%- endif -%}
 {%- if item.github -%}
   {%- capture link %}<a href="https://github.com/{{ item.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endcapture -%}
   {%- assign links = links | push: link -%}
@@ -24,18 +31,17 @@
 <section class="entry">
   <header>
     <div class="entrydetails">
-      <div class="date">{{ item.journal | upcase }} | {{ item.date | date: "%b %Y" }}</div>
       <div class="title">{{ item.title }}</div>
       <div class="authors">{{ item.authors }}</div>
-      <div class="links">{{ links | join: " | " }}</div>
+      <div class="venue">{{ item.journal }}, {{ item.date | date: "%b %Y" }}</div>
+      {%- if links.size > 0 %}
+      <div class="link-buttons">{{ links | join: " " }}</div>
+      {%- endif %}
     </div>
   </header>
   {%- if item.content.size > 1 %}
   <div class="description">
     {{ item.content | markdownify }}
   </div>
-  {%- endif %}
-  {%- if item.link %}
-  <a class="toggle-expand link" href="{{ item.link }}" aria-label="Read more" target="_blank" rel="noopener noreferrer"></a>
   {%- endif %}
 </section>

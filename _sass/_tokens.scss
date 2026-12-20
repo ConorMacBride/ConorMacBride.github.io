@@ -3,7 +3,16 @@
 
 $font-sans: "Roboto", sans-serif;
 $font-condensed: "Roboto Condensed", sans-serif;
-$font-prose: "Open Sans", sans-serif;
+$font-prose: "Roboto", sans-serif;
+$font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+// Longest comfortable line of running text.
+$measure: 68ch;
+
+// Spacing in a CV entry: below a role, before its description or the next
+// role; and before a role that follows a description.
+$space-in-entry: 1.2rem;
+$space-between-roles: 2.8rem;
 
 $max-width: 1200px;
 $radius: 0.8rem;

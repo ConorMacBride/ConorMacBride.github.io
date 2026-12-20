@@ -9,17 +9,7 @@ First-class honours
 
 Deans' List — 2016, 2017, 2018 & 2019
 
-<section class="sub-group publications">
-<section class="entry">
-  <header>
-    <div class="entrydetails">
-      <div class="date">DISSERTATION (GRADE 19.6/20.0)</div>
-      <div class="title">Instabilities &amp; Flux Emergence</div>
-      <div class="authors">Sep 2018 &mdash; Apr 2019</div>
-    </div>
-  </header>
-</section>
-</section>
+{% include work.html heading="Dissertation" title="Instabilities &amp; Flux Emergence" detail="Grade 19.6/20.0" venue="Sep 2018 – Apr 2019" %}
 
 <!-- <details markdown="1">
 <summary>Courses</summary>

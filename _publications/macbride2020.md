@@ -8,4 +8,6 @@ leading_author: true
 publisher: https://doi.org/10.1098/rsta.2020.0171
 ads: https://ui.adsabs.harvard.edu/abs/2021RSPTA.37900171M/abstract
 arxiv: https://arxiv.org/abs/2007.07904
+post: /specfit/
+post_label: Poster
 ---

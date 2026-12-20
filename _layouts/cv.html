@@ -1,44 +1,51 @@
 ---
 layout: default
 ---
-<div class="container cv">
-  <div class="column left">
-    <section id="education">
-      <h1 class="title">Education</h1>
-      {%- for group in site.data.grouped_education %}
-      {% include entry.html entry=group full=true %}
-      {%- endfor %}
-    </section>
-    <section id="certifications">
-      <h1 class="title">Certifications</h1>
-      <div class="certifications">
-        <div class="certification">
-          <a href="https://www.credly.com/badges/bd9b0930-bb38-44c4-9a96-a4592e6aa6da" target="_blank" rel="noopener noreferrer">
-            <img src="{{ site.images }}/aws-certified-solutions-architect-associate.png" alt="AWS Certified Solutions Architect - Associate">
-          </a>
-        </div>
-        <div class="certification">
-          <a href="https://learn.microsoft.com/en-us/users/conormacbride/credentials/d42714a72802e853" target="_blank" rel="noopener noreferrer">
-            <img src="{{ site.images }}/microsoft-certified-fundamentals-badge.svg" alt="Microsoft Certified: Azure Fundamentals">
-          </a>
-        </div>
-      </div>
-    </section>
-  </div>
-  <div class="column right">
-    <section id="experience" class="experience">
-      <h1 class="title">Experience</h1>
+{%- comment -%}
+  CV page: one column of sections. From $bp-columns each section name
+  sits in a column on the left of its entries (see _sass/_cv.scss).
+{%- endcomment -%}
+<div class="cv">
+  <h1 class="visually-hidden">CV</h1>
+  <section id="experience" class="experience">
+    <h2 class="title">Experience</h2>
+    <div class="entries">
       {%- for group in site.data.grouped_experience %}
-      {% include entry.html entry=group full=true %}
+      {% include entry.html entry=group %}
       {%- endfor %}
-    </section>
-    <section id="volunteering">
-      <h1 class="title">Volunteering</h1>
+    </div>
+  </section>
+  <section id="education">
+    <h2 class="title">Education</h2>
+    <div class="entries">
+      {%- for group in site.data.grouped_education %}
+      {% include entry.html entry=group %}
+      {%- endfor %}
+    </div>
+  </section>
+  <section id="volunteering">
+    <h2 class="title">Volunteering</h2>
+    <div class="entries">
       {%- for group in site.data.grouped_volunteering %}
-      {% include entry.html entry=group full=true %}
+      {% include entry.html entry=group %}
       {%- endfor %}
-    </section>
-  </div>
+    </div>
+  </section>
+  <section id="certifications">
+    <h2 class="title">Certifications</h2>
+    <div class="certifications">
+      <div class="certification">
+        <a href="https://www.credly.com/badges/bd9b0930-bb38-44c4-9a96-a4592e6aa6da" target="_blank" rel="noopener noreferrer">
+          <img src="{{ site.images }}/aws-certified-solutions-architect-associate.png" alt="AWS Certified Solutions Architect - Associate">
+        </a>
+      </div>
+      <div class="certification">
+        <a href="https://learn.microsoft.com/en-us/users/conormacbride/credentials/d42714a72802e853" target="_blank" rel="noopener noreferrer">
+          <img src="{{ site.images }}/microsoft-certified-fundamentals-badge.svg" alt="Microsoft Certified: Azure Fundamentals">
+        </a>
+      </div>
+    </div>
+  </section>
 </div>
 <script>
   // Scroll back to the top of an entry when it is collapsed from below.

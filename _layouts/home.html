@@ -1,37 +1,52 @@
 ---
 layout: default
 ---
-<div class="container home">
-  <div class="column left">
-    <section id="column-left">
-      {%- for group in site.data.grouped_experience %}
-      {%- if group.homepage %}
-      {% include entry.html entry=group full=false %}
-      {%- endif %}
-      {%- endfor %}
+{%- comment -%}
+  Home page: the bio from index.html, with a short summary beside it. The
+  summary lists current roles and degrees from the CV collections (entries
+  with homepage: true), without dates. A role shows only while its end
+  date is "Present", so the list never shows a past job as the latest.
+{%- endcomment -%}
+<div class="home">
+  <aside class="summary">
+    {%- capture now -%}
+      {%- for group in site.data.grouped_experience -%}
+        {%- if group.homepage -%}
+          {%- for item in group.items -%}
+            {%- if item.end_str == "Present" %}
+      <li>
+        <span class="role">{{ item.role }}</span>
+        {%- unless group.organisation_upcase == "N/A" %}
+        <span class="org">{{ group.organisation }}</span>
+        {%- endunless %}
+      </li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if now != "" %}
+    <h2>Now</h2>
+    <ul>{{ now }}
+    </ul>
+    {%- endif %}
+    <h2>Education</h2>
+    <ul>
       {%- for group in site.data.grouped_education %}
       {%- if group.homepage %}
-      {% include entry.html entry=group full=false %}
+      <li>
+        <span class="role">{{ group.group_role }}</span>
+        <span class="org">{{ group.organisation }}</span>
+      </li>
       {%- endif %}
       {%- endfor %}
-      <a href="/cv/">
-        <section class="entry no-content">
-          <header>
-            <div class="entrydetails">
-              <div class="heading-above" style="text-transform: none;">See all my experience and education in&nbsp;my&nbsp;CV&nbsp;&#187;</div>
-            </div>
-          </header>
-        </section>
-      </a>
-    </section>
-  </div>
-  <div class="column right">
-    <section id="column-right">
-      <section class="entry nobg never-collapse">
-        <div class="description">
-          {{ page.content | markdownify }}
-        </div>
-      </section>
-    </section>
+    </ul>
+    <p class="more">
+      <a href="{% link cv.html %}">Full CV</a>
+      <a href="{% link publications.html %}">Publications</a>
+    </p>
+  </aside>
+  <div class="bio">
+    {{ page.content | markdownify }}
   </div>
 </div>

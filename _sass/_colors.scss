@@ -3,10 +3,11 @@
 
 :root {
   --page-bg: #fff;
-  --text: #000;
-  --heading: #444;
-  --link: #000;
-  --rule: #aaa;
+  --text: #222;
+  --heading: #222;
+  --link: #222;
+  --link-underline: #999;
+  --rule: #d6d6d6;
 
   --header-bg: #eee;
   --header-border: 1px solid #aaa;
@@ -14,12 +15,7 @@
   --nav-link: #444;
   --nav-active: #000;
 
-  --entry-bg: #eee;
-  --entry-border: #aaa;
-  --subentry-bg: #f9f9f9;
-  --subentry-border: #ddd;
-  --entry-label: #222;  // organisation, journal and date lines
-  --entry-meta: #555;   // dates and author lists
+  --entry-meta: #555;  // dates, authors, venues and notes
   --toggle-text: #000;
 
   --post-nav: #444;
@@ -29,10 +25,11 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --page-bg: #000;
-    --text: #eee;
-    --heading: #ddd;
-    --link: #eee;
-    --rule: #222;
+    --text: #e6e6e6;
+    --heading: #f2f2f2;
+    --link: #f2f2f2;
+    --link-underline: #777;
+    --rule: #2a2a2a;
 
     --header-bg: #222;
     --header-border: none;
@@ -40,11 +37,6 @@
     --nav-link: #bbb;
     --nav-active: #fff;
 
-    --entry-bg: #111;
-    --entry-border: #222;
-    --subentry-bg: #000;
-    --subentry-border: #222;
-    --entry-label: #ccc;
     --entry-meta: #aaa;
     --toggle-text: #ddd;
 

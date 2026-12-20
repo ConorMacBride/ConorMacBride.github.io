@@ -1,0 +1,60 @@
+// CV page: one column of sections. From $bp-columns each section name
+// sits in a column on the left, and stays in view while its entries
+// scroll past.
+@use "tokens" as *;
+
+div.cv {
+  padding: 1.6rem 1rem 4rem;
+
+  > section {
+    padding: 2.4rem 0;
+    border-top: 1px solid var(--rule);
+
+    &:first-of-type {
+      border-top: none;
+    }
+
+    > h2.title {
+      margin: 0 0 2rem;
+      padding: 0;
+      font-size: 3rem;
+      font-weight: 300;
+      line-height: 1.1;
+    }
+  }
+}
+
+@include from($bp-columns) {
+  div.cv > section {
+    display: grid;
+    grid-template-columns: 20rem minmax(0, 1fr);
+    column-gap: 4.8rem;
+    padding: 4rem 0;
+
+    > h2.title {
+      position: sticky;
+      top: 2.4rem;
+      align-self: start;
+      margin: 0;
+    }
+  }
+}
+
+// Keep dates close to the text they belong to.
+div.cv .entries {
+  max-width: 72rem;
+}
+
+div.certifications {
+  display: flex;
+  gap: 2.4rem;
+
+  div.certification {
+    width: 20rem;
+
+    img {
+      max-height: 100%;
+      max-width: 100%;
+    }
+  }
+}
