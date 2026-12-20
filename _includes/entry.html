@@ -12,11 +12,12 @@
   (####).
 
   Long entries collapse behind "Read more" on narrow screens (see
-  _sass/_expander.scss). Entries with noexpand start collapsed there and
-  are always open in the two-column layout.
+  _sass/_expander.scss). The header (organisation and first role) always
+  shows; everything after it is in .details, which opens and closes.
+  Entries with noexpand start collapsed there and are always open in the
+  two-column layout.
 {%- endcomment -%}
 {%- assign ent = include.entry -%}
-{%- assign is_group = ent.is_group | default: false -%}
 {%- assign mobcollapse = ent.mobcollapse | default: false -%}
 {%- assign noexpand = ent.noexpand | default: false -%}
 {%- assign collapsible = false -%}
@@ -40,28 +41,8 @@
   {%- if collapsible %}
   <input{% unless noexpand %} checked{% endunless %} type="checkbox" id="{{ ent.expand_id }}" class="expand-state" aria-hidden="true" onchange="scrollToBlock('{{ ent.itemid }}')">
   {%- endif %}
-  {%- if is_group and mobcollapse %}
-  <header class="merged">
-    <label for="{{ ent.expand_id }}" class="toggle-expand" aria-hidden="true"></label>
-    <div class="entrydetails">
-      {%- if organisation %}
-      <h3 class="org">{{ organisation }}</h3>
-      <p class="role">{{ ent.group_role }}</p>
-      {%- else %}
-      <h3 class="org role">{{ ent.group_role }}</h3>
-      {%- endif %}
-      <p class="dates">{{ ent.group_datestring }}</p>
-    </div>
-  </header>
-  {%- endif %}
-  {%- if is_group %}
-  <div class="details">
-  {%- endif %}
   {%- for item in ent.items %}
-    <header{% if is_group and mobcollapse and item.is_first %} class="unmerged"{% endif %}>
-      {%- if mobcollapse and item.is_first %}
-      <label for="{{ ent.expand_id }}" class="toggle-expand" aria-hidden="true"></label>
-      {%- endif %}
+    {%- capture details %}
       <div class="entrydetails">
         {%- if organisation == nil %}
         <h3 class="org role">{{ item.role }}</h3>
@@ -73,13 +54,23 @@
         {%- endif %}
         <p class="dates">{{ item.datestring }}</p>
       </div>
-    </header>
-    {%- unless is_group %}
+    {%- endcapture %}
+    {%- if item.is_first %}
+  <header>
+    {%- if collapsible %}
+    <label for="{{ ent.expand_id }}" class="toggle-expand" aria-hidden="true"></label>
+    {%- endif %}
+    {{- details }}
+  </header>
   <div class="details">
-    {%- endunless %}
-    <div class="description">
-      {{ item.content_html }}
-    </div>
+    {%- else %}
+      <header>
+        {{- details }}
+      </header>
+    {%- endif %}
+      <div class="description">
+        {{ item.content_html }}
+      </div>
   {%- endfor %}
   </div>
   {%- if collapsible %}

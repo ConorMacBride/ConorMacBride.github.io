@@ -6,7 +6,7 @@
 <section class="publications">
   <div class="sub-heading">
     <h4>Publications</h4>
-    <p class="links"><span class="note">1<sup>st</sup> author</span> <a href="{% link publications.html %}">See all</a> {% include orcid-link.html %}</p>
+    <p class="link-buttons"><span class="note">1<sup>st</sup> author</span> <a href="{% link publications.html %}">See all</a> {% include orcid-link.html %}</p>
   </div>
   <section class="sub-group">
   {%- assign publications = site.publications | sort: "date" | reverse -%}

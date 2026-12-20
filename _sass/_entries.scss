@@ -122,7 +122,7 @@ section.entry header div.entrydetails {
     font-style: italic;
   }
 
-  div.links {
+  div.link-buttons {
     margin-top: 0.8rem;
   }
 }
@@ -146,7 +146,6 @@ div.details > div.description + header {
 
 section.entry div.details {
   position: relative;
-  width: 100%;
 }
 
 section.entry div.description {
@@ -221,7 +220,7 @@ div.sub-heading {
     margin: 0;
   }
 
-  p.links {
+  p.link-buttons {
     margin: 0;
   }
 
@@ -233,7 +232,7 @@ div.sub-heading {
 
 // Rows of links (Publisher, ADS, arXiv; See all; ORCID): small outlined
 // buttons, so they read as actions rather than more text.
-.links {
+.link-buttons {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -264,10 +263,4 @@ div.sub-heading {
     width: 1.6rem;
     height: 1.6rem;
   }
-}
-
-// Grouped roles at one organisation: the merged header summarises the
-// group while it is collapsed; the unmerged headers show inside it.
-header.merged {
-  display: none;
 }

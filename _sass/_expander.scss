@@ -1,11 +1,13 @@
 // "Read more" for long entries, built from a hidden checkbox:
 //
 //   <input class="expand-state" type="checkbox" id="…">
-//   <header>…</header>            (a group adds <header class="merged">)
-//   <div class="details">…</div>
+//   <header>…</header>                  organisation and first role, always shown
+//   <div class="details">…</div>        everything else, which opens and closes
 //   <label class="toggle-expand" for="…"></label>
 //
-// Unchecked, the details are hidden. See _includes/entry.html.
+// Unchecked, the details are hidden. Browsers that support
+// interpolate-size animate them to their real height; others open them
+// at once. See _includes/entry.html.
 @use "tokens" as *;
 
 .expand-state {
@@ -13,9 +15,23 @@
 }
 
 .expand-state + header + .details {
-  max-height: 0rem;
+  interpolate-size: allow-keywords;
+  height: 0;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: height 0.3s ease;
+  // Room for focus outlines, which overflow: hidden would cut off.
+  margin: 0 -0.4rem;
+  padding: 0 0.4rem;
+}
+
+.expand-state:checked + header + .details {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expand-state + header + .details {
+    transition: none;
+  }
 }
 
 .toggle-expand {
@@ -32,17 +48,6 @@ section > .toggle-expand::before {
   text-decoration: underline;
   text-decoration-color: var(--rule);
   text-underline-offset: 0.3em;
-}
-
-// Checked: open. The limit is only there for the transition, so keep it
-// well above the tallest entry on a narrow phone. A collapsed group shows
-// its merged header instead.
-.expand-state:checked + header + .details {
-  max-height: 300rem;
-}
-
-.expand-state:not(:checked) + header.merged {
-  display: block;
 }
 
 .expand-state:checked ~ label.toggle-expand::before {
@@ -73,22 +78,13 @@ section.entry > label.toggle-expand {
     padding-bottom: 2.8rem;
   }
 
-  section.hide-read-more {
-    > .expand-state ~ .details {
-      max-height: none;
-    }
-
-    > .expand-state ~ header.merged {
-      display: none;
-    }
+  section.hide-read-more > .expand-state ~ .details {
+    height: auto;
+    overflow: visible;
   }
 
   section.entry header label.toggle-expand,
   .toggle-expand.noexpand {
     display: none;
-  }
-
-  section.sub-group section.entry .toggle-expand {
-    padding: 0;
   }
 }

@@ -36,7 +36,7 @@
       {%- endif %}
       <div class="venue">{{ item.group }}, {{ item.date | date: "%b %Y" }}, {{ item.duration }}</div>
       {%- if links.size > 0 %}
-      <div class="links">{{ links | join: " " }}</div>
+      <div class="link-buttons">{{ links | join: " " }}</div>
       {%- endif %}
     </div>
   </header>
