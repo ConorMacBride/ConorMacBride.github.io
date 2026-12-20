@@ -1,35 +1,53 @@
 // "Read more" for long entries, built from a hidden checkbox:
 //
 //   <input class="expand-state" type="checkbox" id="…">
-//   <header>…</header>                  organisation and first role, always shown
-//   <div class="details">…</div>        everything else, which opens and closes
+//   <header>…</header>                  organisation and first role
+//   <div class="details">
+//     <div class="description">…</div>   collapses
+//     <header>…</header>                 a further role, always shown
+//     <div class="description">…</div>   collapses
+//   </div>
 //   <label class="toggle-expand" for="…"></label>
 //
-// Unchecked, the details are hidden. Browsers that support
-// interpolate-size animate them to their real height; others open them
-// at once. See _includes/entry.html.
+// Unchecked, only the descriptions are hidden, so every role and its dates
+// still show: the CV's timeline never looks like it has gaps. Browsers
+// that support interpolate-size animate the descriptions to their real
+// height; others open them at once. See _includes/entry.html.
 @use "tokens" as *;
 
 .expand-state {
   display: none;
 }
 
-.expand-state + header + .details {
-  interpolate-size: allow-keywords;
-  height: 0;
-  overflow: hidden;
-  transition: height 0.3s ease;
-  // Room for focus outlines, which overflow: hidden would cut off.
-  margin: 0 -0.4rem;
-  padding: 0 0.4rem;
+.expand-state ~ .details {
+  > .description {
+    interpolate-size: allow-keywords;
+    overflow: hidden;
+    transition: height 0.3s ease, margin-top 0.3s ease;
+    // Room for focus outlines, which overflow: hidden would cut off.
+    margin-inline: -0.4rem;
+    padding-inline: 0.4rem;
+  }
+
+  > header {
+    transition: margin-top 0.3s ease;
+  }
 }
 
-.expand-state:checked + header + .details {
-  height: auto;
+// Closed: descriptions take no space, and the roles sit together as a list.
+.expand-state:not(:checked) ~ .details {
+  > .description {
+    height: 0;
+    margin-top: 0;
+  }
+
+  > .description + header {
+    margin-top: $space-in-entry;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .expand-state + header + .details {
+  .expand-state ~ .details > * {
     transition: none;
   }
 }
@@ -54,13 +72,14 @@ section > .toggle-expand::before {
   content: "Read less";
 }
 
-// The whole header toggles the entry; the bottom label sits in the padding.
-section.entry header label.toggle-expand {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
+// Tapping any role toggles the entry; the bottom label sits in the padding.
+section.entry header {
+  position: relative;
+
+  label.toggle-expand {
+    position: absolute;
+    inset: 0;
+  }
 }
 
 section.entry > label.toggle-expand {
@@ -72,15 +91,22 @@ section.entry > label.toggle-expand {
 
 // From the two-column layout, entries marked noexpand are always shown in
 // full with no control, whatever their checkbox says. Below it they start
-// collapsed, because their checkbox starts unchecked.
+// closed, because their checkbox starts unchecked.
 @include from($bp-columns) {
   section.entry.hide-read-more {
     padding-bottom: 2.8rem;
   }
 
   section.hide-read-more > .expand-state ~ .details {
-    height: auto;
-    overflow: visible;
+    > .description {
+      height: auto;
+      margin-top: $space-in-entry;
+      overflow: visible;
+    }
+
+    > .description + header {
+      margin-top: $space-between-roles;
+    }
   }
 
   section.entry header label.toggle-expand,

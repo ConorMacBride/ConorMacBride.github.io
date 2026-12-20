@@ -12,8 +12,8 @@
   (####).
 
   Long entries collapse behind "Read more" on narrow screens (see
-  _sass/_expander.scss). The header (organisation and first role) always
-  shows; everything after it is in .details, which opens and closes.
+  _sass/_expander.scss). Only the descriptions collapse: every role and
+  its dates always show, so the CV's timeline has no apparent gaps.
   Entries with noexpand start collapsed there and are always open in the
   two-column layout.
 {%- endcomment -%}
@@ -42,7 +42,10 @@
   <input{% unless noexpand %} checked{% endunless %} type="checkbox" id="{{ ent.expand_id }}" class="expand-state" aria-hidden="true" onchange="scrollToBlock('{{ ent.itemid }}')">
   {%- endif %}
   {%- for item in ent.items %}
-    {%- capture details %}
+    {%- capture heading %}
+      {%- if collapsible %}
+      <label for="{{ ent.expand_id }}" class="toggle-expand" aria-hidden="true"></label>
+      {%- endif %}
       <div class="entrydetails">
         {%- if organisation == nil %}
         <h3 class="org role">{{ item.role }}</h3>
@@ -55,22 +58,22 @@
         <p class="dates">{{ item.datestring }}</p>
       </div>
     {%- endcapture %}
+    {%- assign description = item.content_html | strip %}
     {%- if item.is_first %}
   <header>
-    {%- if collapsible %}
-    <label for="{{ ent.expand_id }}" class="toggle-expand" aria-hidden="true"></label>
-    {%- endif %}
-    {{- details }}
+    {{- heading }}
   </header>
   <div class="details">
     {%- else %}
-      <header>
-        {{- details }}
-      </header>
+    <header>
+      {{- heading }}
+    </header>
     {%- endif %}
-      <div class="description">
-        {{ item.content_html }}
-      </div>
+    {%- if description != "" %}
+    <div class="description">
+      {{ description }}
+    </div>
+    {%- endif %}
   {%- endfor %}
   </div>
   {%- if collapsible %}

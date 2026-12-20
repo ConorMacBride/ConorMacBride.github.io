@@ -127,9 +127,14 @@ section.entry header div.entrydetails {
   }
 }
 
-// Further roles in a group start a little lower.
-div.details > div.description + header {
-  margin-top: 2.8rem;
+// Further roles at the same organisation: close to a role with no
+// description, further from one with a description.
+section.entry div.details > header {
+  margin-top: $space-in-entry;
+}
+
+section.entry div.details > div.description + header {
+  margin-top: $space-between-roles;
 }
 
 // Narrow screens: dates under the role.
@@ -150,8 +155,7 @@ section.entry div.details {
 
 section.entry div.description {
   position: relative;
-  width: 100%;
-  margin-top: 1.2rem;
+  margin-top: $space-in-entry;
   font-family: $font-prose;
 
   > p,

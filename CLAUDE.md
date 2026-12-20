@@ -42,7 +42,7 @@ The experience, education and volunteering conventions are implemented in `_plug
 - Subheadings in entry bodies are `####` (`h4`), one level below the organisation. A duration in italics after one, as in `#### Project *(1 year)*`, shows in grey.
 - A thesis or dissertation inside an entry uses `{% include work.html heading="Thesis" title="…" %}`, which renders it like a publication under its own subheading. See the include for its other parameters.
 - `{: .affiliation}` after a paragraph shows it as a grey line under the role, e.g. a department.
-- `noexpand: true` (set on every experience and volunteering entry) collapses the entry behind "Read more" below the 961px breakpoint and always shows it in full above it. This is pure CSS, in `_sass/_expander.scss`.
+- `noexpand: true` (set on every experience and volunteering entry) collapses the entry's descriptions behind "Read more" below the 961px breakpoint and always shows them in full above it. Every role and its dates stay visible either way, so a collapsed CV never looks like it has gaps. This is pure CSS, in `_sass/_expander.scss`.
 - `homepage: true` puts the group in the home page summary (`_layouts/home.html`). Experience roles only show there while their end date is "Present", so a past job never looks like the current one. Defaults for each collection are set in `_config.yml`.
 
 Publications and talks show their links as small buttons. `post` links to a page on this site about the paper, usually a blog post, and comes first; `post_label` sets its text (default "Summary"). This is how blog posts are reached: there is deliberately no blog link in the navigation.
